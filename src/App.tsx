@@ -11,6 +11,7 @@ import {
   Check,
   Share2,
   Linkedin,
+  Facebook,
   ArrowUpRight,
   Mail,
   Phone,
@@ -30,6 +31,10 @@ import {
   Scan,
   Sun,
   Moon,
+  CalendarCheck,
+  Send,
+  X,
+  Download,
   LucideIcon,
 } from 'lucide-react';
 
@@ -58,6 +63,11 @@ export type Language = 'ar' | 'en';
 export type SurfaceTheme = 'light' | 'dark';
 export type ModuleId = 'workflows' | 'agents' | 'knowledge' | 'analytics' | 'integration';
 export type QrMode = 'url' | 'vcard';
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
 
 export interface NisronixModuleItem {
   id: ModuleId;
@@ -93,13 +103,19 @@ const ASSETS = {
 
 const CONTACT = {
   primaryPhone: '01121891913',
+  primaryWhatsapp: '201121891913',
   secondaryPhone: '01100097686',
-  personalWhatsapp: '201121891913',
+  secondaryWhatsapp: '201100097686',
   personalEmail: 'm.shaban@nesronix.com',
+  personalSite: 'msalatmani.org',
   linkedinHandle: 'msalatmani',
   linkedinUrl: 'https://www.linkedin.com/in/msalatmani',
   companyEmail: 'info@nesronix.com',
   website: 'nesronix.com',
+  companySocials: {
+    linkedin: 'https://www.linkedin.com/company/nisronix/',
+    facebook: 'https://www.facebook.com/nisronix',
+  },
   mapsQuery: 'Ali El-Din Commercial Center 6th of October Giza Egypt',
 };
 
@@ -370,15 +386,34 @@ export default function App() {
     document.body.style.backgroundColor = isDark ? '#090B12' : '#ECEFF6';
   }, [isDark]);
 
+  // PWA Install Prompt Capture
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  useEffect(() => {
+    const handler = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    window.addEventListener('beforeinstallprompt', handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
+
   const [isFlipped, setIsFlipped] = useState<boolean>(false);
   const [qrMode, setQrMode] = useState<QrMode>('url');
   const [selectedModuleId, setSelectedModuleId] = useState<ModuleId>('workflows');
+
+  // Smart Inquiry Drawer State
+  const [isInquiryOpen, setIsInquiryOpen] = useState<boolean>(false);
+  const [inquiryModuleId, setInquiryModuleId] = useState<ModuleId>('workflows');
+  const [inquiryPhoneKey, setInquiryPhoneKey] = useState<'primary' | 'secondary'>('primary');
+  const [clientName, setClientName] = useState<string>('');
+  const [clientCompany, setClientCompany] = useState<string>('');
+  const [clientNote, setClientNote] = useState<string>('');
 
   const [avatarError, setAvatarError] = useState<boolean>(false);
   const [toast, setToast] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Standard vCard 3.0 payload with both phone numbers
+  // Standard vCard 3.0 payload with both phone numbers & both websites
   const vcardPayload = useMemo(() => {
     return [
       'BEGIN:VCARD',
@@ -392,6 +427,7 @@ export default function App() {
       `EMAIL;TYPE=PREF,WORK,INTERNET:${CONTACT.personalEmail}`,
       `EMAIL;TYPE=WORK,INTERNET:${CONTACT.companyEmail}`,
       `URL:https://${CONTACT.website}`,
+      `URL:https://${CONTACT.personalSite}`,
       'ADR;TYPE=WORK:;;Ali El-Din Center, 6th of October;Giza;;;Egypt',
       'END:VCARD',
     ].join('\n');
@@ -420,10 +456,14 @@ export default function App() {
             backBtn: 'رجوع',
             saveContact: 'حفظ الرقم',
             whatsapp: 'واتساب',
+            bookCall: 'احجز مكالمة',
             share: 'مشاركة',
+            installApp: 'تثبيت الكارت',
             address: 'مركز علي الدين، 6 أكتوبر، الجيزة',
+            officialPagesLabel: 'صفحات نسرونكس',
             modulesHeader: 'بنبني إيه في نسرونكس',
             outcomeLabel: 'النتيجة:',
+            requestModuleCta: 'اطلب الموديول / احجز مكالمة سريعة',
             qrModeUrl: 'رابط الكارت',
             qrModeVcard: 'حفظ مباشر vCard',
             qrHint: 'وجّه كاميرا الموبايل للمسح المباشر',
@@ -437,6 +477,15 @@ export default function App() {
             websiteLabel: 'الموقع',
             pillModules: '5 وحدات ذكية',
             pillAgents: 'تشغيل 24/7',
+            drawerTitle: 'اطلب موديول أو احجز مكالمة',
+            drawerSub: 'اختر الخدمة واكتب بياناتك وهنجهز رسالة منظمة تدخل في الموضوع فوراً',
+            pickModuleLabel: 'الخدمة المطلوبة',
+            namePlaceholder: 'اسمك (مثال: أحمد طارق)',
+            companyPlaceholder: 'اسم الشركة أو النشاط',
+            notePlaceholder: 'تفاصيل مختصرة عن احتياجك (اختياري)',
+            waLineLabel: 'رقم الواتساب المستلم',
+            sendViaWa: 'إرسال عبر واتساب',
+            sendViaEmail: 'إرسال بالإيميل',
           }
         : {
             name: 'Eng. Mohamed Shaban',
@@ -447,10 +496,14 @@ export default function App() {
             backBtn: 'Back',
             saveContact: 'Save contact',
             whatsapp: 'WhatsApp',
+            bookCall: 'Book call',
             share: 'Share',
+            installApp: 'Install app',
             address: 'Ali El-Din Center, 6th of October, Giza',
+            officialPagesLabel: 'Nisronix channels',
             modulesHeader: 'What we build',
             outcomeLabel: 'Result:',
+            requestModuleCta: 'Request this module / Book a call',
             qrModeUrl: 'Card link',
             qrModeVcard: 'vCard',
             qrHint: 'Point your phone camera to scan',
@@ -464,6 +517,15 @@ export default function App() {
             websiteLabel: 'Website',
             pillModules: '5 AI Modules',
             pillAgents: '24/7 Agents',
+            drawerTitle: 'Request a module or book a call',
+            drawerSub: 'Pick a module and add your details to send a clean brief right away',
+            pickModuleLabel: 'Select module',
+            namePlaceholder: 'Your name',
+            companyPlaceholder: 'Company or project name',
+            notePlaceholder: 'Quick note on what you want to automate (optional)',
+            waLineLabel: 'WhatsApp line',
+            sendViaWa: 'Send via WhatsApp',
+            sendViaEmail: 'Send via Email',
           },
     [isAr]
   );
@@ -526,6 +588,61 @@ export default function App() {
     handleCopy(window.location.href, 'share-url');
   };
 
+  const handleInstallPwa = async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    const res = await installPrompt.userChoice;
+    if (res.outcome === 'accepted') {
+      setInstallPrompt(null);
+    }
+  };
+
+  const openInquiryForModule = (modId: ModuleId) => {
+    setInquiryModuleId(modId);
+    setIsInquiryOpen(true);
+  };
+
+  const buildBriefText = () => {
+    const mod = MODULES.find((m) => m.id === inquiryModuleId) || MODULES[0];
+    const modTitle = isAr ? `${mod.code} — ${mod.ar.title}` : `${mod.code} — ${mod.en.title}`;
+    const sender = clientName.trim() || (isAr ? 'عميل جديد' : 'New client');
+    const org = clientCompany.trim();
+    const note = clientNote.trim();
+
+    if (isAr) {
+      return [
+        `أهلاً م. محمد، بتواصل معاك عبر كارت Nisronix`,
+        `الاسم: ${sender}${org ? ` (${org})` : ''}`,
+        `الخدمة المطلوبة: ${modTitle}`,
+        note ? `التفاصيل: ${note}` : `عايزين نرتب مكالمة سريعة لمناقشة التنفيذ`,
+      ].join('\n');
+    }
+    return [
+      `Hi Eng. Mohamed, reaching out via your Nisronix card`,
+      `Name: ${sender}${org ? ` (${org})` : ''}`,
+      `Module: ${modTitle}`,
+      note ? `Notes: ${note}` : `Let's schedule a quick call to discuss next steps`,
+    ].join('\n');
+  };
+
+  const handleSendInquiryWhatsApp = () => {
+    const phone =
+      inquiryPhoneKey === 'primary' ? CONTACT.primaryWhatsapp : CONTACT.secondaryWhatsapp;
+    const text = buildBriefText();
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    setIsInquiryOpen(false);
+  };
+
+  const handleSendInquiryEmail = () => {
+    const mod = MODULES.find((m) => m.id === inquiryModuleId) || MODULES[0];
+    const subject = isAr
+      ? `طلب تنفيذ ${mod.code}: ${mod.ar.title}`
+      : `Inquiry for ${mod.code}: ${mod.en.title}`;
+    const body = buildBriefText();
+    window.location.href = `mailto:${CONTACT.personalEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setIsInquiryOpen(false);
+  };
+
   const selectedModule = useMemo(
     () => MODULES.find((m) => m.id === selectedModuleId) || MODULES[0],
     [selectedModuleId]
@@ -534,7 +651,13 @@ export default function App() {
   const moduleCopy = isAr ? selectedModule.ar : selectedModule.en;
   const SelectedIcon = selectedModule.icon;
 
-  const whatsappUrl = `https://wa.me/${CONTACT.personalWhatsapp}?text=${encodeURIComponent(
+  const primaryWaUrl = `https://wa.me/${CONTACT.primaryWhatsapp}?text=${encodeURIComponent(
+    isAr
+      ? 'أهلاً م. محمد، بتواصل معاك من كارت نسرونكس الرقمي'
+      : 'Hi Eng. Mohamed, reaching out from your Nisronix digital card'
+  )}`;
+
+  const secondaryWaUrl = `https://wa.me/${CONTACT.secondaryWhatsapp}?text=${encodeURIComponent(
     isAr
       ? 'أهلاً م. محمد، بتواصل معاك من كارت نسرونكس الرقمي'
       : 'Hi Eng. Mohamed, reaching out from your Nisronix digital card'
@@ -580,6 +703,176 @@ export default function App() {
       </AnimatePresence>
 
       {/* ===================================================================
+          SMART INQUIRY / QUICK BOOKING DRAWER MODAL
+      =================================================================== */}
+      <AnimatePresence>
+        {isInquiryOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3"
+            onClick={() => setIsInquiryOpen(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.97 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className={`w-full max-w-[432px] rounded-3xl p-5 shadow-2xl ${
+                isDark ? 'mirror-glass-dark text-white' : 'mirror-glass text-[#0F172A]'
+              }`}
+            >
+              <div className="flex items-start justify-between gap-3 pb-3 border-b border-slate-400/20">
+                <div>
+                  <h3 className="text-base font-extrabold">{t.drawerTitle}</h3>
+                  <p className={`text-xs mt-0.5 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                    {t.drawerSub}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsInquiryOpen(false)}
+                  className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 cursor-pointer ${
+                    isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-white/80 hover:bg-white text-slate-700 border border-slate-200'
+                  }`}
+                  aria-label="Close"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Pick Module Chips */}
+              <div className="mt-3.5">
+                <label className={`block text-[11px] font-bold mb-2 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                  {t.pickModuleLabel}
+                </label>
+                <div className="flex flex-wrap gap-1.5">
+                  {MODULES.map((m) => {
+                    const active = inquiryModuleId === m.id;
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => setInquiryModuleId(m.id)}
+                        className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-[#1D5EEB] text-white shadow-xs'
+                            : isDark
+                              ? 'bg-white/10 text-slate-200 hover:bg-white/15 border border-white/10'
+                              : 'bg-white/85 text-slate-700 hover:bg-white border border-slate-200'
+                        }`}
+                      >
+                        <span dir="ltr" className="font-mono-tabular opacity-80 me-1">{m.code}</span>
+                        {isAr ? m.ar.tab : m.en.tab}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Client Inputs */}
+              <div className="mt-3.5 space-y-2.5">
+                <input
+                  type="text"
+                  value={clientName}
+                  onChange={(e) => setClientName(e.target.value)}
+                  placeholder={t.namePlaceholder}
+                  className={`w-full h-10 px-3 rounded-xl text-xs font-semibold outline-none border transition-colors ${
+                    isDark
+                      ? 'bg-white/10 border-white/15 text-white placeholder:text-slate-400 focus:border-[#60A5FA]'
+                      : 'bg-white/95 border-slate-200 text-[#0F172A] placeholder:text-slate-400 focus:border-[#1D5EEB]'
+                  }`}
+                />
+                <input
+                  type="text"
+                  value={clientCompany}
+                  onChange={(e) => setClientCompany(e.target.value)}
+                  placeholder={t.companyPlaceholder}
+                  className={`w-full h-10 px-3 rounded-xl text-xs font-semibold outline-none border transition-colors ${
+                    isDark
+                      ? 'bg-white/10 border-white/15 text-white placeholder:text-slate-400 focus:border-[#60A5FA]'
+                      : 'bg-white/95 border-slate-200 text-[#0F172A] placeholder:text-slate-400 focus:border-[#1D5EEB]'
+                  }`}
+                />
+                <textarea
+                  rows={2}
+                  value={clientNote}
+                  onChange={(e) => setClientNote(e.target.value)}
+                  placeholder={t.notePlaceholder}
+                  className={`w-full p-3 rounded-xl text-xs font-semibold outline-none border resize-none transition-colors ${
+                    isDark
+                      ? 'bg-white/10 border-white/15 text-white placeholder:text-slate-400 focus:border-[#60A5FA]'
+                      : 'bg-white/95 border-slate-200 text-[#0F172A] placeholder:text-slate-400 focus:border-[#1D5EEB]'
+                  }`}
+                />
+              </div>
+
+              {/* Choose WhatsApp Receiver Number */}
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <span className={`text-[11px] font-bold ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                  {t.waLineLabel}
+                </span>
+                <div className="inline-flex items-center gap-1 p-0.5 rounded-lg border border-slate-400/20">
+                  <button
+                    type="button"
+                    onClick={() => setInquiryPhoneKey('primary')}
+                    dir="ltr"
+                    className={`px-2 py-1 rounded-md text-[11px] font-mono-tabular font-bold cursor-pointer ${
+                      inquiryPhoneKey === 'primary'
+                        ? 'bg-[#1D5EEB] text-white'
+                        : isDark
+                          ? 'text-slate-300'
+                          : 'text-slate-600'
+                    }`}
+                  >
+                    {CONTACT.primaryPhone}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setInquiryPhoneKey('secondary')}
+                    dir="ltr"
+                    className={`px-2 py-1 rounded-md text-[11px] font-mono-tabular font-bold cursor-pointer ${
+                      inquiryPhoneKey === 'secondary'
+                        ? 'bg-[#1D5EEB] text-white'
+                        : isDark
+                          ? 'text-slate-300'
+                          : 'text-slate-600'
+                    }`}
+                  >
+                    {CONTACT.secondaryPhone}
+                  </button>
+                </div>
+              </div>
+
+              {/* Send CTAs */}
+              <div className="mt-4 grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleSendInquiryWhatsApp}
+                  className="nx-btn-primary h-11 px-3 text-xs font-bold"
+                >
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                  <span>{t.sendViaWa}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSendInquiryEmail}
+                  className={`${subtileClass} h-11 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer ${
+                    isDark ? 'text-white' : 'text-[#0F172A]'
+                  }`}
+                >
+                  <Send className="w-3.5 h-3.5 text-[#1D5EEB]" />
+                  <span>{t.sendViaEmail}</span>
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ===================================================================
           1. FLOATING SPATIAL TOP CHROME
       =================================================================== */}
       <header className="relative z-20 w-full max-w-[448px] mx-auto mb-3.5">
@@ -591,6 +884,22 @@ export default function App() {
           <NisronixBrandBadge isAr={isAr} isDark={isDark} />
 
           <div className="flex items-center gap-1.5">
+            {installPrompt && (
+              <button
+                type="button"
+                onClick={handleInstallPwa}
+                className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
+                  isDark
+                    ? 'bg-white/10 hover:bg-white/15 text-[#60A5FA] border border-white/15'
+                    : 'bg-[#EFF4FF] hover:bg-[#DBEAFE] text-[#1D5EEB] border border-[#BFDBFE]'
+                }`}
+                title={t.installApp}
+                aria-label={t.installApp}
+              >
+                <Download className="w-4 h-4" />
+              </button>
+            )}
+
             {/* Theme Toggle (Mirror Light / Obsidian Dark) */}
             <button
               type="button"
@@ -733,23 +1042,22 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleSaveVcf}
-                  className="nx-btn-primary col-span-6 h-11 px-3 text-[13px] whitespace-nowrap"
+                  className="nx-btn-primary col-span-5 h-11 px-2.5 text-[12.5px] whitespace-nowrap"
                 >
                   <UserPlus className="w-4 h-4 shrink-0" />
                   <span>{t.saveContact}</span>
                 </button>
 
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${subtileClass} col-span-4 h-11 px-3 rounded-xl font-bold text-[13px] flex items-center justify-center gap-1.5 whitespace-nowrap ${
-                    isDark ? 'text-white' : 'text-[#0F172A]'
+                <button
+                  type="button"
+                  onClick={() => openInquiryForModule(selectedModuleId)}
+                  className={`${subtileClass} col-span-5 h-11 px-2.5 rounded-xl font-bold text-[12.5px] flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                    isDark ? 'text-[#93C5FD]' : 'text-[#1D5EEB]'
                   }`}
                 >
-                  <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#16A34A]" />
-                  <span>{t.whatsapp}</span>
-                </a>
+                  <CalendarCheck className="w-4 h-4 shrink-0" />
+                  <span>{t.bookCall}</span>
+                </button>
 
                 <button
                   type="button"
@@ -765,7 +1073,7 @@ export default function App() {
             </section>
 
             {/* -------------------------------------------------------------
-                MODULE B: MIRROR-GLASS CONTACT MATRIX (2 PHONES + CHANNELS)
+                MODULE B: MIRROR-GLASS CONTACT MATRIX (2 PHONES + WHATSAPP + LINKS)
             ------------------------------------------------------------- */}
             <section className={`${cardSurfaceClass} rounded-[22px] p-4 space-y-2`}>
               {/* Direct Email */}
@@ -808,8 +1116,8 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Dual Mobile Numbers */}
-              <div className="grid grid-cols-2 gap-2">
+              {/* Dual Mobile Numbers — Each with Direct Call + WhatsApp + Copy */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {/* 01121891913 */}
                 <div className={`${subtileClass} h-11 rounded-xl px-2.5 flex items-center justify-between gap-1`}>
                   <a
@@ -832,22 +1140,33 @@ export default function App() {
                       {CONTACT.primaryPhone}
                     </span>
                   </a>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(CONTACT.primaryPhone, 'phone-1')}
-                    className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
-                      isDark
-                        ? 'text-slate-400 hover:text-white hover:bg-white/10'
-                        : 'text-slate-500 hover:text-[#1D5EEB] hover:bg-slate-100'
-                    }`}
-                    aria-label="Copy Phone 1"
-                  >
-                    {copiedId === 'phone-1' ? (
-                      <Check className="w-3.5 h-3.5 text-[#1D5EEB]" />
-                    ) : (
-                      <Copy className="w-3 h-3" />
-                    )}
-                  </button>
+                  <div className="flex items-center gap-0.5 shrink-0">
+                    <a
+                      href={primaryWaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-7 h-7 rounded-lg flex items-center justify-center text-[#16A34A] hover:bg-[#16A34A]/10 transition-colors"
+                      aria-label="WhatsApp 01121891913"
+                    >
+                      <WhatsAppIcon className="w-3.5 h-3.5" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(CONTACT.primaryPhone, 'phone-1')}
+                      className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
+                        isDark
+                          ? 'text-slate-400 hover:text-white hover:bg-white/10'
+                          : 'text-slate-500 hover:text-[#1D5EEB] hover:bg-slate-100'
+                      }`}
+                      aria-label="Copy Phone 1"
+                    >
+                      {copiedId === 'phone-1' ? (
+                        <Check className="w-3.5 h-3.5 text-[#1D5EEB]" />
+                      ) : (
+                        <Copy className="w-3 h-3" />
+                      )}
+                    </button>
+                  </div>
                 </div>
 
                 {/* 01100097686 */}
@@ -872,26 +1191,37 @@ export default function App() {
                       {CONTACT.secondaryPhone}
                     </span>
                   </a>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(CONTACT.secondaryPhone, 'phone-2')}
-                    className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
-                      isDark
-                        ? 'text-slate-400 hover:text-white hover:bg-white/10'
-                        : 'text-slate-500 hover:text-[#1D5EEB] hover:bg-slate-100'
-                    }`}
-                    aria-label="Copy Phone 2"
-                  >
-                    {copiedId === 'phone-2' ? (
-                      <Check className="w-3.5 h-3.5 text-[#1D5EEB]" />
-                    ) : (
-                      <Copy className="w-3 h-3" />
-                    )}
-                  </button>
+                  <div className="flex items-center gap-0.5 shrink-0">
+                    <a
+                      href={secondaryWaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-7 h-7 rounded-lg flex items-center justify-center text-[#16A34A] hover:bg-[#16A34A]/10 transition-colors"
+                      aria-label="WhatsApp 01100097686"
+                    >
+                      <WhatsAppIcon className="w-3.5 h-3.5" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(CONTACT.secondaryPhone, 'phone-2')}
+                      className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
+                        isDark
+                          ? 'text-slate-400 hover:text-white hover:bg-white/10'
+                          : 'text-slate-500 hover:text-[#1D5EEB] hover:bg-slate-100'
+                      }`}
+                      aria-label="Copy Phone 2"
+                    >
+                      {copiedId === 'phone-2' ? (
+                        <Check className="w-3.5 h-3.5 text-[#1D5EEB]" />
+                      ) : (
+                        <Copy className="w-3 h-3" />
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              {/* LinkedIn + Website */}
+              {/* Personal LinkedIn + Personal Website (msalatmani.org) */}
               <div className="grid grid-cols-2 gap-2">
                 <a
                   href={CONTACT.linkedinUrl}
@@ -920,6 +1250,35 @@ export default function App() {
                 </a>
 
                 <a
+                  href={`https://${CONTACT.personalSite}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${subtileClass} h-11 rounded-xl px-2.5 flex items-center justify-between gap-1`}
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div
+                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                        isDark ? 'bg-[#1D5EEB]/20 text-[#60A5FA]' : 'bg-[#EFF4FF] text-[#1D5EEB]'
+                      }`}
+                    >
+                      <Globe className="w-3.5 h-3.5" />
+                    </div>
+                    <span
+                      dir="ltr"
+                      className={`text-xs font-bold font-mono-tabular truncate ${
+                        isDark ? 'text-white' : 'text-[#0F172A]'
+                      }`}
+                    >
+                      {CONTACT.personalSite}
+                    </span>
+                  </div>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1D5EEB] shrink-0" />
+                </a>
+              </div>
+
+              {/* Nisronix Website + Company Info Email */}
+              <div className="grid grid-cols-2 gap-2">
+                <a
                   href={`https://${CONTACT.website}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -944,46 +1303,82 @@ export default function App() {
                   </div>
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#1D5EEB] shrink-0" />
                 </a>
+
+                <div className={`${subtileClass} h-11 rounded-xl px-2.5 flex items-center justify-between gap-1`}>
+                  <a
+                    href={`mailto:${CONTACT.companyEmail}`}
+                    className="flex items-center gap-2 min-w-0 flex-1"
+                  >
+                    <div
+                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                        isDark ? 'bg-[#1D5EEB]/20 text-[#60A5FA]' : 'bg-[#EFF4FF] text-[#1D5EEB]'
+                      }`}
+                    >
+                      <Building2 className="w-3.5 h-3.5" />
+                    </div>
+                    <span
+                      dir="ltr"
+                      className={`text-xs font-semibold font-mono-tabular truncate ${
+                        isDark ? 'text-slate-200' : 'text-[#334155]'
+                      }`}
+                    >
+                      {CONTACT.companyEmail}
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(CONTACT.companyEmail, 'company-email')}
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
+                      isDark
+                        ? 'text-slate-400 hover:text-white hover:bg-white/10'
+                        : 'text-slate-500 hover:text-[#1D5EEB] hover:bg-slate-100'
+                    }`}
+                    aria-label="Copy Company Email"
+                  >
+                    {copiedId === 'company-email' ? (
+                      <Check className="w-3.5 h-3.5 text-[#1D5EEB]" />
+                    ) : (
+                      <Copy className="w-3 h-3" />
+                    )}
+                  </button>
+                </div>
               </div>
 
-              {/* Company Info Email */}
+              {/* Official Nisronix Channels (LinkedIn & Facebook) + Location */}
               <div className={`${subtileClass} h-11 rounded-xl px-3 flex items-center justify-between gap-2`}>
-                <a
-                  href={`mailto:${CONTACT.companyEmail}`}
-                  className="flex items-center gap-2.5 min-w-0 flex-1"
-                >
-                  <div
-                    className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                      isDark ? 'bg-[#1D5EEB]/20 text-[#60A5FA]' : 'bg-[#EFF4FF] text-[#1D5EEB]'
+                <span className={`text-xs font-bold ${isDark ? 'text-slate-200' : 'text-[#334155]'}`}>
+                  {t.officialPagesLabel}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <a
+                    href={CONTACT.companySocials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`h-7 px-2.5 rounded-lg inline-flex items-center gap-1.5 text-[11px] font-bold transition-colors ${
+                      isDark
+                        ? 'bg-[#0A66C2]/20 hover:bg-[#0A66C2]/30 text-[#93C5FD] border border-[#60A5FA]/25'
+                        : 'bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#0A66C2] border border-[#BFDBFE]'
                     }`}
+                    aria-label="Nisronix LinkedIn"
                   >
-                    <Building2 className="w-3.5 h-3.5" />
-                  </div>
-                  <span
-                    dir="ltr"
-                    className={`text-[13px] font-semibold font-mono-tabular truncate ${
-                      isDark ? 'text-slate-200' : 'text-[#334155]'
+                    <Linkedin className="w-3.5 h-3.5" />
+                    <span>LinkedIn</span>
+                  </a>
+                  <a
+                    href={CONTACT.companySocials.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`h-7 px-2.5 rounded-lg inline-flex items-center gap-1.5 text-[11px] font-bold transition-colors ${
+                      isDark
+                        ? 'bg-[#1877F2]/20 hover:bg-[#1877F2]/30 text-[#93C5FD] border border-[#60A5FA]/25'
+                        : 'bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1877F2] border border-[#BFDBFE]'
                     }`}
+                    aria-label="Nisronix Facebook"
                   >
-                    {CONTACT.companyEmail}
-                  </span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(CONTACT.companyEmail, 'company-email')}
-                  className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
-                    isDark
-                      ? 'text-slate-400 hover:text-white hover:bg-white/10'
-                      : 'text-slate-500 hover:text-[#1D5EEB] hover:bg-slate-100'
-                  }`}
-                  aria-label="Copy Company Email"
-                >
-                  {copiedId === 'company-email' ? (
-                    <Check className="w-3.5 h-3.5 text-[#1D5EEB]" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5" />
-                  )}
-                </button>
+                    <Facebook className="w-3.5 h-3.5" />
+                    <span>Facebook</span>
+                  </a>
+                </div>
               </div>
 
               {/* Shortened HQ Location */}
@@ -1175,6 +1570,20 @@ export default function App() {
                         {moduleCopy.outcome}
                       </span>
                     </div>
+
+                    {/* Direct Smart Inquiry Trigger Inside Module Card */}
+                    <button
+                      type="button"
+                      onClick={() => openInquiryForModule(selectedModule.id)}
+                      className={`mt-3 w-full h-10 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                        isDark
+                          ? 'bg-[#1D5EEB]/20 hover:bg-[#1D5EEB]/30 text-[#93C5FD] border border-[#60A5FA]/30'
+                          : 'bg-[#EFF4FF] hover:bg-[#DBEAFE] text-[#1D5EEB] border border-[#BFDBFE]'
+                      }`}
+                    >
+                      <CalendarCheck className="w-3.5 h-3.5 shrink-0" />
+                      <span>{t.requestModuleCta}</span>
+                    </button>
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -1339,7 +1748,7 @@ export default function App() {
                     isDark ? 'text-[#60A5FA]' : 'text-[#1D5EEB]'
                   }`}
                 >
-                  {CONTACT.website}
+                  {CONTACT.website} · {CONTACT.personalSite}
                 </span>
               </div>
             </div>
@@ -1375,7 +1784,7 @@ export default function App() {
       =================================================================== */}
       <nav
         aria-label="Quick actions"
-        className="sticky bottom-4 z-30 mt-5 w-full max-w-[390px] mx-auto"
+        className="sticky bottom-4 z-30 mt-5 w-full max-w-[420px] mx-auto"
       >
         <div
           className={`px-2.5 py-2 rounded-2xl flex items-center justify-between gap-2 ${
@@ -1385,17 +1794,30 @@ export default function App() {
           <button
             type="button"
             onClick={handleSaveVcf}
-            className="nx-btn-primary flex-1 h-10 px-3 text-xs font-bold rounded-xl"
+            className="nx-btn-primary flex-1 h-10 px-2.5 text-xs font-bold rounded-xl whitespace-nowrap"
           >
             <UserPlus className="w-3.5 h-3.5 shrink-0" />
             <span>{t.saveContact}</span>
           </button>
 
+          <button
+            type="button"
+            onClick={() => openInquiryForModule(selectedModuleId)}
+            className={`h-10 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
+              isDark
+                ? 'bg-white/10 hover:bg-white/15 text-white border border-white/15'
+                : 'bg-white/90 hover:bg-white text-[#0F172A] border border-slate-200'
+            }`}
+          >
+            <CalendarCheck className="w-3.5 h-3.5 text-[#1D5EEB] shrink-0" />
+            <span>{t.bookCall}</span>
+          </button>
+
           <a
-            href={whatsappUrl}
+            href={primaryWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`h-10 px-3.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors ${
+            className={`h-10 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap ${
               isDark
                 ? 'bg-white/10 hover:bg-white/15 text-white border border-white/15'
                 : 'bg-white/90 hover:bg-white text-[#0F172A] border border-slate-200'
@@ -1408,11 +1830,12 @@ export default function App() {
           <button
             type="button"
             onClick={() => handleFlipToggle(!isFlipped)}
-            className={`h-10 px-3.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+            className={`h-10 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1 transition-colors cursor-pointer ${
               isDark
                 ? 'bg-white/10 hover:bg-white/15 text-[#60A5FA] border border-white/15'
                 : 'bg-[#EFF4FF] hover:bg-[#DBEAFE] text-[#1D5EEB] border border-[#BFDBFE]'
             }`}
+            aria-label={isFlipped ? t.backBtn : 'QR'}
           >
             {isFlipped ? (
               <RotateCcw className="w-3.5 h-3.5" />

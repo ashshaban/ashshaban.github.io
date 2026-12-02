@@ -1,0 +1,25 @@
+{
+  "name": "م. محمد شعبان | CEO — Nisronix",
+  "short_name": "Nisronix CEO",
+  "description": "كارت العمل الرقمي الذكي للمهندس محمد شعبان — CEO في نسرونكس (Nisronix)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ECEFF6",
+  "theme_color": "#1D5EEB",
+  "icons": [
+    {
+      "src": "./assets/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
