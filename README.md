@@ -1,21 +1,11 @@
-# ALIA Strategic Consulting — Smart Digital Business Card
+# NISRONIX — Smart Digital Business Card
+## Eng. Mohamed Shaban | CEO
 
-> Live Website: [https://moshaban.me](https://moshaban.me)
-> Source Code Branch: [`source`](https://github.com/ashshaban/ashshaban.github.io/tree/source)
+> **NISRONIX for Smart Systems & Integrated Engineering Solutions**  
+> **Website:** [https://nesronix.com](https://nesronix.com) | **Card:** [https://moshaban.me](https://moshaban.me)
 
-This branch (`main`) serves the live, production-compiled version of the **ALIA Strategic Consulting Smart Digital Business Card & Executive Profile** via GitHub Pages.
-
----
-
-## 🚀 Features
-- **Executive Smart Card**: Official credentials for Mohamed Shaban, Strategic Consultant & GTM Architect.
-- **ALIA 5 Revenue Engines Architecture**: Interactive breakdown of Demand, Conversion, Expansion, Data Intelligence, and AI Transformation.
-- **Dual Dynamic QR Codes**: URL web profile link & standard vCard 3.0 contact pass.
-- **Instant Contact Save**: Export direct `.vcf` vCard to mobile devices.
-- **Portfolio PDF Access**: Direct integrated download for the official ALIA Growth & Revenue Portfolio (~25MB).
-- **Arabic / English Bilingual Support**: Seamless bilingual toggle.
-
----
-
-## 💻 Source Code
-The full React + TypeScript + Vite source code is available in the [`source`](https://github.com/ashshaban/ashshaban.github.io/tree/source) branch.
+## Features
+- **Executive Smart Card**: Official institutional card for Eng. Mohamed Shaban, CEO of NISRONIX.
+- **NISRONIX Cobalt & Obsidian Design System**: Architectural drafting grid, deep obsidian shell (`#0A0D14`), and cobalt blue (`#1D5EEB`) identity with dual-variant Eagle-N monograms.
+- **5 Applied AI & Digital Transformation Modules (`M-01` — `M-05`)**: Sales & Workflow Automation, Conversational AI Agents, Document & Knowledge AI, Decision Analytics & BI, and Legacy System Modernization — each with custom ligne-claire flat-editorial vector artwork.
+- **Dual Dynamic QR Codes & Instant vCard 3.0**: Direct `.vcf` export (`Eng_Mohamed_Shaban_NISRONIX.vcf`) and bilingual AR/EN toggle.
