@@ -304,6 +304,29 @@ function SovereignGuillocheBackdrop({
         <span className="flex-1 bg-[#111827]" />
       </div>
 
+      {/* Subtle Sovereign Optical Sheen Layer Beneath Mirror-Glass (Zero Neon Blobs) */}
+      <div
+        className={`nx-sovereign-aura absolute -top-28 -right-24 w-[420px] h-[420px] rounded-full blur-[80px] ${
+          isDark ? 'opacity-20' : 'opacity-25'
+        }`}
+        style={{
+          background: isDark
+            ? 'radial-gradient(circle, rgba(200,172,112,0.34) 0%, rgba(27,59,130,0.22) 45%, transparent 72%)'
+            : 'radial-gradient(circle, rgba(27,59,130,0.16) 0%, rgba(158,126,66,0.10) 48%, transparent 72%)',
+        }}
+      />
+      <div
+        className={`nx-sovereign-aura absolute bottom-10 -left-24 w-[380px] h-[380px] rounded-full blur-[85px] ${
+          isDark ? 'opacity-20' : 'opacity-20'
+        }`}
+        style={{
+          animationDelay: '-9s',
+          background: isDark
+            ? 'radial-gradient(circle, rgba(27,59,130,0.40) 0%, transparent 72%)'
+            : 'radial-gradient(circle, rgba(158,126,66,0.14) 0%, transparent 72%)',
+        }}
+      />
+
       {/* Archival Security Guilloche & 12-Point Cairo Mamluk Star (5%–7% opacity) */}
       <svg
         className="w-full h-full object-cover"
@@ -1304,10 +1327,10 @@ export default function App() {
                   </span>
                 </div>
 
-                {/* Clean Architectural Tab Strip */}
+                {/* Spring-Animated Sovereign Mirror-Glass Tab Strip */}
                 <div
                   className={`grid grid-cols-5 gap-1 p-1 rounded-xl border ${
-                    isDark ? 'bg-[#0B111D] border-white/10' : 'bg-[#F3F3EF] border-slate-200/80'
+                    isDark ? 'bg-[#090F1A]/85 border-white/10' : 'bg-[#EFEFE9]/90 border-slate-200/80'
                   }`}
                   role="tablist"
                 >
@@ -1321,15 +1344,26 @@ export default function App() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => setSelectedModuleId(mod.id)}
-                        className={`py-2 px-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer truncate ${
+                        className={`relative py-2 px-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer truncate ${
                           active
                             ? isDark
-                              ? 'bg-[#182338] text-white border border-white/12'
-                              : 'bg-white text-[#0F172A] border border-slate-200 shadow-2xs font-semibold'
-                            : `${textMuted} hover:${textMain} border border-transparent`
+                              ? 'text-white font-semibold'
+                              : 'text-[#0F172A] font-semibold'
+                            : `${textMuted} hover:${textMain}`
                         }`}
                       >
-                        {label}
+                        {active && (
+                          <motion.span
+                            layoutId="sovereignActiveTab"
+                            transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                            className={`absolute inset-0 rounded-lg border ${
+                              isDark
+                                ? 'bg-[#18243A] border-[#C8AC70]/35 shadow-xs'
+                                : 'bg-white border-slate-200 shadow-xs'
+                            }`}
+                          />
+                        )}
+                        <span className="relative z-10">{label}</span>
                       </button>
                     );
                   })}
