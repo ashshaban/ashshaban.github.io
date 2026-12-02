@@ -2,19 +2,27 @@
 
 @layer base {
   :root {
-    --font-display: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
-    --font-sans: 'Cairo', 'DM Sans', system-ui, -apple-system, sans-serif;
-    --font-cairo: 'Cairo', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-    --alia-orange: #E06D2B;
-    --alia-amber: #F39C3D;
-    --alia-dark: #0C0C0E;
+    --font-display: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    --font-sans: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-ar: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --nx-bg: #0B0D11;
+    --nx-surface: #12151C;
+    --nx-surface-raised: #171B24;
+    --nx-border: rgba(255, 255, 255, 0.08);
+    --nx-border-hover: rgba(255, 255, 255, 0.16);
+    --nx-text-primary: #F3F5F8;
+    --nx-text-secondary: #A1AAB8;
+    --nx-text-muted: #6C7585;
+    --nx-accent: #1D5EEB;
+    --nx-accent-hover: #2563EB;
+    --nx-accent-ink: #60A5FA;
   }
 
   html, body {
     font-family: var(--font-sans);
-    background-color: #0C0C0E;
-    color: #F8FAFC;
+    background-color: var(--nx-bg);
+    color: var(--nx-text-primary);
     scroll-behavior: smooth;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
@@ -24,8 +32,8 @@
     font-family: var(--font-display);
   }
 
-  .font-cairo {
-    font-family: var(--font-cairo);
+  .font-ar {
+    font-family: var(--font-ar);
   }
 
   .font-mono-tabular {
@@ -34,76 +42,50 @@
   }
 }
 
-/* Luxury Frosted Glassmorphism System */
-.glass-shell {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.10) 0%,
-    rgba(255, 255, 255, 0.04) 50%,
-    rgba(24, 24, 27, 0.65) 100%
-  );
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    0 28px 64px -12px rgba(0, 0, 0, 0.75),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
-    inset 0 -1px 0 0 rgba(255, 255, 255, 0.05);
+/* Quiet architectural surface steps — zero glows, zero blobs, zero hue gradients */
+.nx-card {
+  background-color: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  box-shadow: 0 20px 48px -24px rgba(0, 0, 0, 0.7);
 }
 
-.glass-panel {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.085) 0%,
-    rgba(255, 255, 255, 0.03) 100%
-  );
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+.nx-row {
+  background-color: var(--nx-surface-raised);
+  border: 1px solid var(--nx-border);
+}
+
+.nx-row:hover {
+  background-color: #1C212C;
+  border-color: var(--nx-border-hover);
+}
+
+.nx-btn-quiet {
+  background-color: var(--nx-surface-raised);
+  border: 1px solid var(--nx-border);
+}
+
+.nx-btn-quiet:hover {
+  background-color: #1E2430;
+  border-color: var(--nx-border-hover);
+}
+
+.nx-btn-primary {
+  background-color: var(--nx-accent);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 8px 24px -4px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
 }
 
-.glass-panel-hover:hover {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.13) 0%,
-    rgba(224, 109, 43, 0.08) 100%
-  );
-  border-color: rgba(224, 109, 43, 0.45);
+.nx-btn-primary:hover {
+  background-color: var(--nx-accent-hover);
 }
 
-.glass-pill-btn {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
-}
-
-.glass-orange-cta {
-  background: linear-gradient(
-    135deg,
-    rgba(224, 109, 43, 0.92) 0%,
-    rgba(201, 93, 32, 0.85) 100%
-  );
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow:
-    0 12px 28px -6px rgba(224, 109, 43, 0.5),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
-}
-
-/* 3D Card Flip Perspective & Smooth Hardware-Accelerated Transition */
+/* 3D Card Flip Perspective & Clean Hardware-Accelerated Transition */
 .perspective-stage {
   perspective: 1600px;
 }
 
 .flip-card-inner {
   transform-style: preserve-3d;
-  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
@@ -119,46 +101,4 @@
 
 .card-face-back {
   transform: rotateY(180deg);
-}
-
-/* Subtle Corporate Pulse Animations for Primary CTA & 3D Flip Trigger */
-@keyframes subtle-cta-pulse {
-  0%, 100% {
-    box-shadow:
-      0 12px 28px -6px rgba(224, 109, 43, 0.5),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
-      0 0 0 0 rgba(224, 109, 43, 0.45);
-    transform: scale(1);
-  }
-  50% {
-    box-shadow:
-      0 12px 28px -6px rgba(224, 109, 43, 0.6),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
-      0 0 0 7px rgba(224, 109, 43, 0);
-    transform: scale(1.012);
-  }
-}
-
-@keyframes subtle-flip-pulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(243, 156, 61, 0.45);
-  }
-  50% {
-    box-shadow: 0 0 0 6px rgba(243, 156, 61, 0);
-  }
-}
-
-.animate-cta-pulse {
-  animation: subtle-cta-pulse 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-.animate-flip-pulse {
-  animation: subtle-flip-pulse 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-cta-pulse,
-  .animate-flip-pulse {
-    animation: none;
-  }
 }

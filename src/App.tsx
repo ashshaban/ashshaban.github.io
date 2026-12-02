@@ -10,26 +10,22 @@ import {
   Check,
   Share2,
   Linkedin,
-  Facebook,
-  Instagram,
   ArrowUpRight,
   Mail,
   Phone,
-  PhoneCall,
   Building2,
   Globe,
   MapPin,
   ExternalLink,
-  Target,
-  Zap,
-  Rocket,
+  Workflow,
+  Bot,
+  FileSearch,
   BarChart3,
-  Cpu,
+  Layers,
   RotateCcw,
   QrCode,
   UserPlus,
   UserCheck,
-  FileText,
   Scan,
   LucideIcon,
 } from 'lucide-react';
@@ -56,145 +52,157 @@ function WhatsAppIcon({ className = 'w-4 h-4' }: { className?: string }) {
 // ============================================================================
 
 export type Language = 'ar' | 'en';
-export type EngineId = 'demand' | 'conversion' | 'expansion' | 'intelligence' | 'transformation';
+export type ModuleId = 'workflows' | 'agents' | 'knowledge' | 'analytics' | 'integration';
 export type QrMode = 'url' | 'vcard';
 
-export interface AliaEngineItem {
-  id: EngineId;
-  number: string;
+export interface NisronixModuleItem {
+  id: ModuleId;
+  code: string;
+  tag: string;
   icon: LucideIcon;
   image: string;
   ar: {
-    name: string;
+    tab: string;
     title: string;
     summary: string;
-    tags: string[];
+    deliverables: string[];
+    outcome: string;
   };
   en: {
-    name: string;
+    tab: string;
     title: string;
     summary: string;
-    tags: string[];
+    deliverables: string[];
+    outcome: string;
   };
 }
 
 // ============================================================================
-// ASSETS & OFFICIAL DATA
+// NISRONIX ASSETS & CONTACT DATA
 // ============================================================================
 
 const ASSETS = {
-  avatar: '/assets/aistudio/FB_IMG_1793370589014_5bbdd65a.jpg',
-  logo: '/assets/aistudio/logo_204f4ee0.webp',
-  portfolioPdf: '/assets/aistudio/ALIA_Growth___Revenue_Portfolio___1__0593cd9d.pdf',
-  headerCover: '/assets/images/alia_header_architecture_1793955692405.jpg',
+  avatar: './assets/aistudio/mohamed_shaban_avatar.jpg',
+  logoLight: './assets/aistudio/nisronix_logo_light.png',
+  logoDark: './assets/aistudio/nisronix_logo_dark.png',
 };
 
 const CONTACT = {
-  personalPhone: '01121891913',
+  primaryPhone: '01121891913',
+  secondaryPhone: '01100097686',
   personalWhatsapp: '201121891913',
-  personalEmail: 'm.shaban@alia-bd.com',
+  personalEmail: 'm.shaban@nesronix.com',
   linkedinHandle: 'msalatmani',
   linkedinUrl: 'https://www.linkedin.com/in/msalatmani',
-  companyPhone: '01140861767',
-  companyEmail: 'Info@ALIA-BD.com',
-  website: 'Alia-BD.com',
-  mapsQuery: 'Hydepark business complex Building 8G Block 1258 Sheraton Housing Cairo Egypt',
-  socials: {
-    linkedin: 'https://www.linkedin.com/company/alia-strategic-consulting',
-    facebook: 'https://www.facebook.com/ALIA.BD.EG',
-    instagram: 'https://www.instagram.com/alia.strategic',
-  },
+  companyEmail: 'info@nesronix.com',
+  website: 'nesronix.com',
+  mapsQuery: 'Ali El-Din Commercial Center 6th of October Giza Egypt',
 };
 
-const ENGINES: AliaEngineItem[] = [
+const MODULES: NisronixModuleItem[] = [
   {
-    id: 'demand',
-    number: '01',
-    icon: Target,
-    image: '/assets/images/engine_demand_visual_1793956562897.jpg',
+    id: 'workflows',
+    code: 'M-01',
+    tag: 'Workflows',
+    icon: Workflow,
+    image: './assets/images/nx_m01_workflows.jpg',
     ar: {
-      name: 'الطلب',
-      title: 'بناء الطلب والاستحواذ',
-      summary: 'جذب العملاء المؤهلين وتحويل الاهتمام إلى فرص بيعية مستدامة.',
-      tags: ['تحليل السوق ICP', 'التمركز التنافسي', 'قنوات الاستحواذ'],
+      tab: 'الأتمتة',
+      title: 'أتمتة المبيعات والـ CRM',
+      summary: 'نربط الواتساب والفورمز بالـ CRM عشان كل Lead يدخل مساره أوتوماتيك من غير شغل يدوي',
+      deliverables: ['توجيه تلقائي للـ Leads', 'متابعات أوتوماتيك', 'ربط واتساب بالـ CRM'],
+      outcome: 'ولا عميل يضيع، وصفقات تقفل أسرع',
     },
     en: {
-      name: 'Demand',
-      title: 'Demand & Acquisition',
-      summary: 'Capturing qualified attention and turning it into an active pipeline.',
-      tags: ['Market ICP', 'Positioning', 'Acquisition Channels'],
+      tab: 'Workflows',
+      title: 'Sales & CRM automation',
+      summary: 'Plug WhatsApp and web forms straight into your CRM so leads move without manual data entry',
+      deliverables: ['Auto lead routing', 'Timed follow-ups', 'WhatsApp to CRM'],
+      outcome: 'Zero dropped leads, faster deal close',
     },
   },
   {
-    id: 'conversion',
-    number: '02',
-    icon: Zap,
-    image: '/assets/images/engine_conversion_visual_1793956565185.jpg',
+    id: 'agents',
+    code: 'M-02',
+    tag: 'AI Agents',
+    icon: Bot,
+    image: './assets/images/nx_m02_agents.jpg',
     ar: {
-      name: 'التحويل',
-      title: 'أنظمة تحويل المبيعات',
-      summary: 'بناء مسارات بيع ذكية تربط التسويق بالمبيعات لإغلاق الصفقات.',
-      tags: ['هندسة العروض', 'مسارات التحويل', 'مواءمة المبيعات'],
+      tab: 'الوكلاء',
+      title: 'AI Agents لخدمة العملاء والمبيعات',
+      summary: 'مساعد ذكي يرد على عملاءك عربي وإنجليزي 24/7، يأهل الـ Lead، ويحجز المواعيد لوحده',
+      deliverables: ['عربي وإنجليزي', 'تأهيل قبل المبيعات', 'حجز مواعيد 24/7'],
+      outcome: 'رد فوري طول اليوم ووقت أقل على الفريق',
     },
     en: {
-      name: 'Conversion',
-      title: 'Revenue Conversion',
-      summary: 'Structured sales funnels that turn leads into paying clients.',
-      tags: ['Offer Design', 'Funnels', 'RevOps Alignment'],
+      tab: 'AI Agents',
+      title: 'Support & sales AI agents',
+      summary: '24/7 bilingual agents on WhatsApp and web that answer questions, qualify leads, and book calls',
+      deliverables: ['Arabic & English', 'Lead qualification', '24/7 booking'],
+      outcome: 'Instant replies without growing headcount',
     },
   },
   {
-    id: 'expansion',
-    number: '03',
-    icon: Rocket,
-    image: '/assets/images/engine_expansion_visual_1793956567260.jpg',
+    id: 'knowledge',
+    code: 'M-03',
+    tag: 'Knowledge',
+    icon: FileSearch,
+    image: './assets/images/nx_m03_knowledge.jpg',
     ar: {
-      name: 'التوسع',
-      title: 'تطوير الأعمال والتوسع',
-      summary: 'فتح أسواق جديدة وبناء شراكات تضاعف حجم الأعمال والقيمة السوقية.',
-      tags: ['استراتيجيات التوسع', 'الشراكات النوعية', 'النمو المستدام'],
+      tab: 'المعرفة',
+      title: 'بحث ذكي في ملفات وعقود الشركة',
+      summary: 'حوّل العقود، السياسات، وملفات الـ PDF لمساعد داخلي يجيب لك المعلومة بالمصدر في ثواني',
+      deliverables: ['عقود وسياسات', 'إجابات بالمصدر', 'صلاحيات لكل تيم'],
+      outcome: 'تلاقي أي معلومة في ثواني وبياناتك مقفولة عليك',
     },
     en: {
-      name: 'Expansion',
-      title: 'Growth & Expansion',
-      summary: 'Scaling into new markets through repeatable growth systems.',
-      tags: ['Go-To-Market', 'Strategic Partnerships', 'Scaling'],
+      tab: 'Knowledge',
+      title: 'Company docs & knowledge AI',
+      summary: 'Turn contracts, SOPs, and PDFs into a private internal search assistant that cites exact sources',
+      deliverables: ['Contracts & SOPs', 'Cited answers', 'Team permissions'],
+      outcome: 'Answers in seconds, data stays in-house',
     },
   },
   {
-    id: 'intelligence',
-    number: '04',
+    id: 'analytics',
+    code: 'M-04',
+    tag: 'Analytics',
     icon: BarChart3,
-    image: '/assets/images/alia_revenue_system_diagram_1793955694770.jpg',
+    image: './assets/images/nx_m04_analytics.jpg',
     ar: {
-      name: 'البيانات',
-      title: 'ذكاء الأعمال والتحليلات',
-      summary: 'لوحات بيانات لحظية لقياس الأداء ومتابعة العائد واتخاذ قرارات دقيقة.',
-      tags: ['لوحات القياس الآنية', 'تتبع عائد الاستثمار ROI', 'التحليلات التنبؤية'],
+      tab: 'التحليلات',
+      title: 'Dashboards وتحليل أرقام التشغيل',
+      summary: 'نجمع أرقام المبيعات والتشغيل والتكاليف في شاشة واحدة واضحة وتنبيهات أسبوعية للإدارة',
+      deliverables: ['توحيد الشيتات والـ DB', 'تنبيهات KPIs', 'تقرير أسبوعي أوتوماتيك'],
+      outcome: 'قرارات سريعة على أرقام حقيقية قدامك',
     },
     en: {
-      name: 'Data',
-      title: 'Data & Intelligence',
-      summary: 'Real-time revenue telemetry replacing guesswork with data-driven clarity.',
-      tags: ['Dashboards', 'ROI Attribution', 'Analytics'],
+      tab: 'Analytics',
+      title: 'Live dashboards & BI',
+      summary: 'Pull sales, ops, and cost numbers out of messy sheets into one clear executive view',
+      deliverables: ['Sheets & DB sync', 'Live KPI alerts', 'Weekly digest'],
+      outcome: 'Decisions backed by live numbers, not guesswork',
     },
   },
   {
-    id: 'transformation',
-    number: '05',
-    icon: Cpu,
-    image: '/assets/images/engine_ai_transformation_visual_1793956568887.jpg',
+    id: 'integration',
+    code: 'M-05',
+    tag: 'Integration',
+    icon: Layers,
+    image: './assets/images/nx_m05_integration.jpg',
     ar: {
-      name: 'الذكاء',
-      title: 'الذكاء الاصطناعي والتحول الرقمي',
-      summary: 'بناء وكلاء ذكاء اصطناعي وأتمتة شاملة وربط أنظمة CRM و ERP.',
-      tags: ['وكلاء الذكاء الاصطناعي', 'الأتمتة الشاملة', 'تكامل CRM / ERP'],
+      tab: 'التكامل',
+      title: 'دمج الـ AI جوه سيستم شركتك الحالي',
+      summary: 'نضيف AI Copilots وربط APIs فوق الـ ERP أو الـ CRM اللي شغال بيه دلوقتي من غير ما تهدّه',
+      deliverables: ['ربط APIs مع ERP/CRM', 'Copilot جوه السيستم', 'تطوير من غير توقف'],
+      outcome: 'شغلك يتطور على نفس البنية من غير إعادة بناء',
     },
     en: {
-      name: 'AI',
-      title: 'AI & Digital Transformation',
-      summary: 'Building autonomous AI workflows and enterprise CRM/ERP integrations.',
-      tags: ['AI Agents', 'Automation', 'CRM / ERP Integration'],
+      tab: 'Integration',
+      title: 'AI layer for existing systems',
+      summary: 'Add AI copilots and clean API bridges on top of your current ERP or CRM with zero downtime',
+      deliverables: ['ERP & CRM APIs', 'In-app copilots', 'Zero downtime'],
+      outcome: 'Upgrade what works instead of starting over',
     },
   },
 ];
@@ -206,26 +214,26 @@ const ENGINES: AliaEngineItem[] = [
 function ScannableBrandedQrCode({
   value,
   logoUrl,
-  size = 216,
+  size = 208,
 }: {
   value: string;
   logoUrl: string;
   size?: number;
 }) {
   return (
-    <div className="p-2.5 rounded-[28px] glass-panel inline-flex items-center justify-center">
-      <div className="relative inline-flex items-center justify-center rounded-2xl bg-white p-4 shadow-xl">
+    <div className="p-2 rounded-[20px] nx-row inline-flex items-center justify-center">
+      <div className="relative inline-flex items-center justify-center rounded-[14px] bg-white p-4">
         <QRCodeSVG
           value={value}
           size={size}
           bgColor="#FFFFFF"
-          fgColor="#18181B"
+          fgColor="#0F172A"
           level="H"
           marginSize={1}
           imageSettings={{
             src: logoUrl,
-            height: 40,
-            width: 40,
+            height: 44,
+            width: 44,
             excavate: true,
           }}
         />
@@ -235,7 +243,34 @@ function ScannableBrandedQrCode({
 }
 
 // ============================================================================
-// MAIN PRODUCTION SMART BUSINESS CARD
+// QUIET NISRONIX BRAND MARK
+// ============================================================================
+
+function NisronixBrandMark({ isAr }: { isAr: boolean }) {
+  return (
+    <div className="inline-flex items-center gap-2.5">
+      <div className="w-9 h-9 rounded-[10px] bg-[#171B24] border border-white/[0.08] flex items-center justify-center p-1.5 shrink-0">
+        <img
+          src={ASSETS.logoLight}
+          alt="Nisronix"
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-contain"
+        />
+      </div>
+      <div className="flex flex-col leading-none text-start">
+        <span dir="ltr" className="font-display text-[15px] font-semibold text-[#F3F5F8]">
+          Nisronix
+        </span>
+        <span className="text-[11px] font-normal text-[#A1AAB8] mt-1">
+          {isAr ? 'أنظمة ذكية و AI' : 'Smart Systems & AI'}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// MAIN NISRONIX EXECUTIVE DIGITAL BUSINESS CARD
 // ============================================================================
 
 export default function App() {
@@ -244,29 +279,27 @@ export default function App() {
 
   const [isFlipped, setIsFlipped] = useState<boolean>(false);
   const [qrMode, setQrMode] = useState<QrMode>('url');
-  const [selectedEngineId, setSelectedEngineId] = useState<EngineId>('transformation');
+  const [selectedModuleId, setSelectedModuleId] = useState<ModuleId>('workflows');
 
   const [avatarError, setAvatarError] = useState<boolean>(false);
-  const [coverError, setCoverError] = useState<boolean>(false);
-
   const [toast, setToast] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Standard vCard 3.0 payload
+  // Standard vCard 3.0 payload with both phone numbers
   const vcardPayload = useMemo(() => {
     return [
       'BEGIN:VCARD',
       'VERSION:3.0',
       'N:Shaban;Mohamed;;Eng.;',
       'FN:Eng. Mohamed Shaban',
-      'ORG:ALIA Strategic Consulting',
-      'TITLE:AI Solutions Engineer',
-      `TEL;TYPE=CELL,VOICE,PREF:+20${CONTACT.personalPhone.replace(/^0/, '')}`,
-      `TEL;TYPE=WORK,VOICE:+20${CONTACT.companyPhone.replace(/^0/, '')}`,
+      'ORG:Nisronix',
+      'TITLE:CEO',
+      `TEL;TYPE=CELL,VOICE,PREF:+20${CONTACT.primaryPhone.replace(/^0/, '')}`,
+      `TEL;TYPE=WORK,CELL,VOICE:+20${CONTACT.secondaryPhone.replace(/^0/, '')}`,
       `EMAIL;TYPE=PREF,WORK,INTERNET:${CONTACT.personalEmail}`,
       `EMAIL;TYPE=WORK,INTERNET:${CONTACT.companyEmail}`,
       `URL:https://${CONTACT.website}`,
-      'ADR;TYPE=WORK:;;Hydepark Complex Building 8G Block 1258 Sheraton;Cairo;;11799;Egypt',
+      'ADR;TYPE=WORK:;;Ali El-Din Center, 6th of October;Giza;;;Egypt',
       'END:VCARD',
     ].join('\n');
   }, []);
@@ -281,49 +314,57 @@ export default function App() {
     return `https://${CONTACT.website}`;
   }, [qrMode, vcardPayload]);
 
-  // Clean, professional, emoji-free copy
+  // Modern startup-mix bilingual copy (zero hype, zero trailing periods)
   const t = useMemo(
     () =>
       isAr
         ? {
             name: 'م. محمد شعبان',
-            title: 'مهندس حلول الذكاء الاصطناعي',
-            slogan: 'نبني أنظمة إيرادات متكاملة، لا مجرد تسويق.',
+            title: 'CEO',
+            companySub: 'مؤسس نسرونكس · Nisronix',
+            slogan: 'نصمم أنظمة ذكاء اصطناعي وأتمتة تشتغل مع فريقك كل يوم',
             flipBtn: 'QR',
             backBtn: 'رجوع',
-            saveContact: 'حفظ جهة الاتصال',
+            saveContact: 'حفظ الرقم',
             whatsapp: 'واتساب',
-            portfolio: 'سابقة الأعمال',
-            address: 'هايد بارك بيزنس كومبلكس – مبنى 8G، شيراتون',
+            address: 'مركز علي الدين، 6 أكتوبر، الجيزة',
+            modulesHeader: 'بنبني إيه في نسرونكس',
+            outcomeLabel: 'النتيجة:',
             qrModeUrl: 'رابط الكارت',
-            qrModeVcard: 'جهة اتصال vCard',
-            qrHint: 'وجّه كاميرا الهاتف لمسح الرمز مباشرة',
+            qrModeVcard: 'حفظ مباشر vCard',
+            qrHint: 'وجّه كاميرا الموبايل للمسح المباشر',
             copyLink: 'نسخ الرابط',
-            footerGroup: 'ALIA Strategic Consulting · Amer Vision Group',
-            copiedMsg: 'تم النسخ إلى الحافظة',
-            vcfSavedMsg: 'تم حفظ جهة الاتصال بنجاح',
-            emailLabel: 'البريد',
-            phoneLabel: 'الهاتف',
+            footerGroup: 'Nisronix · نسرونكس للأنظمة الذكية',
+            copiedMsg: 'تم النسخ',
+            vcfSavedMsg: 'تم تحميل جهة الاتصال',
+            emailLabel: 'الإيميل',
+            phone1Label: 'موبايل 1',
+            phone2Label: 'موبايل 2',
+            websiteLabel: 'الموقع',
           }
         : {
             name: 'Eng. Mohamed Shaban',
-            title: 'AI Solutions Engineer',
-            slogan: 'We build scalable revenue systems, not just marketing.',
-            flipBtn: 'QR Pass',
+            title: 'CEO',
+            companySub: 'Founder at Nisronix',
+            slogan: 'We design AI systems and automations your team actually uses',
+            flipBtn: 'QR',
             backBtn: 'Back',
-            saveContact: 'Save Contact',
+            saveContact: 'Save contact',
             whatsapp: 'WhatsApp',
-            portfolio: 'Portfolio',
-            address: 'Hydepark Complex – Bldg 8G, Sheraton, Cairo',
-            qrModeUrl: 'Card Link',
-            qrModeVcard: 'vCard Contact',
-            qrHint: 'Point phone camera to scan instantly',
-            copyLink: 'Copy Link',
-            footerGroup: 'ALIA Strategic Consulting · Amer Vision Group',
-            copiedMsg: 'Copied to clipboard',
-            vcfSavedMsg: 'Contact saved successfully',
+            address: 'Ali El-Din Center, 6th of October, Giza',
+            modulesHeader: 'What we build',
+            outcomeLabel: 'Result:',
+            qrModeUrl: 'Card link',
+            qrModeVcard: 'vCard',
+            qrHint: 'Point your phone camera to scan',
+            copyLink: 'Copy link',
+            footerGroup: 'Nisronix · Smart Systems & AI',
+            copiedMsg: 'Copied',
+            vcfSavedMsg: 'Contact downloaded',
             emailLabel: 'Email',
-            phoneLabel: 'Mobile',
+            phone1Label: 'Mobile 1',
+            phone2Label: 'Mobile 2',
+            websiteLabel: 'Website',
           },
     [isAr]
   );
@@ -335,10 +376,10 @@ export default function App() {
 
   const triggerToast = (message: string) => {
     setToast(message);
-    window.clearTimeout((window as unknown as { __aliaTimer?: number }).__aliaTimer);
-    (window as unknown as { __aliaTimer?: number }).__aliaTimer = window.setTimeout(() => {
+    window.clearTimeout((window as unknown as { __nxTimer?: number }).__nxTimer);
+    (window as unknown as { __nxTimer?: number }).__nxTimer = window.setTimeout(() => {
       setToast(null);
-    }, 2200);
+    }, 2000);
   };
 
   const handleCopy = async (value: string, id: string) => {
@@ -346,7 +387,7 @@ export default function App() {
       await navigator.clipboard.writeText(value);
       setCopiedId(id);
       triggerToast(t.copiedMsg);
-      setTimeout(() => setCopiedId(null), 1800);
+      setTimeout(() => setCopiedId(null), 1600);
     } catch {
       triggerToast(value);
     }
@@ -359,7 +400,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', 'Eng_Mohamed_Shaban_ALIA.vcf');
+    link.setAttribute('download', 'Eng_Mohamed_Shaban_Nisronix.vcf');
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -370,8 +411,8 @@ export default function App() {
 
   const handleShare = async () => {
     const shareData = {
-      title: `${t.name}`,
-      text: `${t.name} | ${t.title} — ALIA Strategic Consulting`,
+      title: `${t.name} | CEO - Nisronix`,
+      text: `${t.name} | ${t.companySub}`,
       url: window.location.href,
     };
 
@@ -386,18 +427,18 @@ export default function App() {
     handleCopy(window.location.href, 'share-url');
   };
 
-  const selectedEngine = useMemo(
-    () => ENGINES.find((e) => e.id === selectedEngineId) || ENGINES[4],
-    [selectedEngineId]
+  const selectedModule = useMemo(
+    () => MODULES.find((m) => m.id === selectedModuleId) || MODULES[0],
+    [selectedModuleId]
   );
 
-  const engineCopy = isAr ? selectedEngine.ar : selectedEngine.en;
-  const SelectedIcon = selectedEngine.icon;
+  const moduleCopy = isAr ? selectedModule.ar : selectedModule.en;
+  const SelectedIcon = selectedModule.icon;
 
   const whatsappUrl = `https://wa.me/${CONTACT.personalWhatsapp}?text=${encodeURIComponent(
     isAr
-      ? 'مرحباً م. محمد شعبان، تواصلت معك عبر كارت العمل الرقمي.'
-      : 'Hello Eng. Mohamed Shaban, reaching out via your digital business card.'
+      ? 'أهلاً م. محمد، بتواصل معاك من كارت نسرونكس الرقمي'
+      : 'Hi Eng. Mohamed, reaching out from your Nisronix digital card'
   )}`;
 
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -407,94 +448,51 @@ export default function App() {
   return (
     <div
       dir={isAr ? 'rtl' : 'ltr'}
-      className={`relative min-h-screen w-full bg-[#09090B] text-white py-3 sm:py-8 px-2.5 sm:px-4 flex flex-col items-center justify-start sm:justify-center overflow-x-hidden ${
-        isAr ? 'font-cairo' : 'font-sans'
+      className={`min-h-screen w-full bg-[#0B0D11] text-[#F3F5F8] py-6 px-4 flex flex-col items-center justify-start sm:justify-center overflow-x-hidden ${
+        isAr ? 'font-ar' : 'font-sans'
       }`}
     >
-      {/* AMBIENT LIQUID LIGHT ORBS & ARCHITECTURAL BACKDROP */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-        {!coverError && (
-          <img
-            src={ASSETS.headerCover}
-            alt=""
-            referrerPolicy="no-referrer"
-            onError={() => setCoverError(true)}
-            className="w-full h-full object-cover opacity-25 scale-105"
-          />
-        )}
-        <div
-          className="absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-35 blur-3xl"
-          style={{
-            background: 'radial-gradient(circle, #E06D2B 0%, rgba(224,109,43,0) 70%)',
-          }}
-        />
-        <div
-          className="absolute top-1/3 -left-28 w-80 h-80 rounded-full opacity-25 blur-3xl"
-          style={{
-            background: 'radial-gradient(circle, #F39C3D 0%, rgba(243,156,61,0) 70%)',
-          }}
-        />
-        <div
-          className="absolute -bottom-24 right-1/4 w-96 h-96 rounded-full opacity-25 blur-3xl"
-          style={{
-            background: 'radial-gradient(circle, #E06D2B 0%, rgba(224,109,43,0) 70%)',
-          }}
-        />
-      </div>
-
       {/* TOAST FEEDBACK */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-4 left-1/2 -translate-x-1/2 z-50 glass-shell text-white px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap flex items-center gap-2 shadow-2xl border border-white/20"
+          className="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-[#171B24] border border-white/15 text-[#F3F5F8] px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap flex items-center gap-2 shadow-lg"
         >
-          <Check className="w-4 h-4 text-[#F39C3D] shrink-0" />
+          <Check className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" strokeWidth={1.75} />
           <span>{toast}</span>
         </div>
       )}
 
       {/* ===================================================================
-          3D GLASSMORPHISM SMART BUSINESS CARD
+          3D EXECUTIVE BUSINESS CARD
       =================================================================== */}
-      <main className="relative z-10 w-full max-w-[420px] mx-auto perspective-stage">
+      <main className="w-full max-w-[428px] mx-auto perspective-stage">
         <div className={`flip-card-inner relative w-full ${isFlipped ? 'is-flipped' : ''}`}>
           {/* ===============================================================
-              FRONT FACE OF GLASS CARD
+              FRONT FACE
           =============================================================== */}
           <article
             aria-hidden={isFlipped}
-            className={`card-face w-full glass-shell rounded-[32px] overflow-hidden transition-opacity duration-300 ${
+            className={`card-face w-full nx-card rounded-[20px] overflow-hidden transition-opacity duration-300 ${
               isFlipped
                 ? 'opacity-0 pointer-events-none h-0 overflow-hidden'
                 : 'opacity-100 pointer-events-auto'
             }`}
           >
             {/* -------------------------------------------------------------
-                1. GLASS HERO HEADER
+                1. HEADER & FOUNDER IDENTITY
             ------------------------------------------------------------- */}
-            <div className="relative px-5 pt-5 pb-5 border-b border-white/10">
-              <div
-                className="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none"
-                aria-hidden="true"
-              />
-
-              {/* Top Bar: Official Logo + [Lang Switch & Pulsing 3D Flip] */}
-              <div className="flex items-center justify-between gap-2">
-                <div className="bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/40 shadow-sm inline-flex items-center">
-                  <img
-                    src={ASSETS.logo}
-                    alt="ALIA Strategic Consulting"
-                    referrerPolicy="no-referrer"
-                    className="h-7 w-auto object-contain"
-                  />
-                </div>
+            <div className="p-5 border-b border-white/[0.08]">
+              {/* Top Bar */}
+              <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/[0.06]">
+                <NisronixBrandMark isAr={isAr} />
 
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
-                    className="glass-pill-btn hover:bg-white/15 min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold text-white transition-colors cursor-pointer"
+                    className="nx-btn-quiet h-9 px-3 rounded-[10px] text-xs font-medium text-[#A1AAB8] hover:text-[#F3F5F8] transition-colors cursor-pointer"
                   >
                     {isAr ? 'EN' : 'عربي'}
                   </button>
@@ -502,40 +500,46 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handleFlipToggle(true)}
-                    className="animate-flip-pulse glass-orange-cta min-h-[38px] px-3.5 py-1.5 rounded-xl text-white text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer"
+                    className="nx-btn-quiet h-9 px-3 rounded-[10px] text-xs font-medium text-[#F3F5F8] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <QrCode className="w-3.5 h-3.5 shrink-0" />
+                    <QrCode className="w-4 h-4 text-[#A1AAB8] shrink-0" strokeWidth={1.65} />
                     <span>{t.flipBtn}</span>
                   </button>
                 </div>
               </div>
 
-              {/* Portrait + Executive Identity */}
-              <div className="mt-5 flex items-center gap-4">
-                <div className="relative w-20 h-20 rounded-2xl p-0.5 bg-gradient-to-br from-[#F39C3D] via-[#E06D2B] to-white/20 shrink-0 shadow-xl">
-                  <div className="w-full h-full rounded-[14px] overflow-hidden bg-zinc-900">
-                    {!avatarError ? (
-                      <img
-                        src={ASSETS.avatar}
-                        alt={t.name}
-                        referrerPolicy="no-referrer"
-                        onError={() => setAvatarError(true)}
-                        className="w-full h-full object-cover object-top"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center font-display text-xl font-extrabold text-white">
-                        MS
-                      </div>
-                    )}
-                  </div>
+              {/* Identity */}
+              <div className="mt-4 flex items-center gap-4">
+                <div className="w-[76px] h-[76px] rounded-[14px] overflow-hidden bg-[#171B24] border border-white/12 shrink-0">
+                  {!avatarError ? (
+                    <img
+                      src={ASSETS.avatar}
+                      alt={t.name}
+                      referrerPolicy="no-referrer"
+                      onError={() => setAvatarError(true)}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center font-display text-base font-semibold text-[#F3F5F8]">
+                      MS
+                    </div>
+                  )}
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <h1 className="text-xl font-extrabold tracking-tight text-white leading-snug">
-                    {t.name}
-                  </h1>
-                  <p className="text-sm font-bold text-[#F39C3D] mt-1">{t.title}</p>
-                  <p className="text-xs font-medium text-zinc-300 mt-1.5 leading-snug">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h1 className="text-[18px] font-semibold text-[#F3F5F8] leading-snug">
+                      {t.name}
+                    </h1>
+                    <span
+                      dir="ltr"
+                      className="font-mono-tabular text-[11px] font-medium text-[#60A5FA] px-2 py-0.5 rounded-[6px] bg-[#1D5EEB]/15 border border-[#1D5EEB]/30"
+                    >
+                      {t.title}
+                    </span>
+                  </div>
+                  <p className="text-xs font-medium text-[#A1AAB8] mt-1">{t.companySub}</p>
+                  <p className="text-[12.5px] font-normal text-[#D4DAE4] mt-1.5 leading-relaxed">
                     {t.slogan}
                   </p>
                 </div>
@@ -543,16 +547,16 @@ export default function App() {
             </div>
 
             {/* -------------------------------------------------------------
-                2. PRIMARY GLASS CTA BAR
+                2. PRIMARY ACTIONS
             ------------------------------------------------------------- */}
-            <div className="px-5 py-3.5 border-b border-white/10 bg-white/[0.02]">
+            <div className="px-5 py-4 border-b border-white/[0.08]">
               <div className="grid grid-cols-12 gap-2">
                 <button
                   type="button"
                   onClick={handleSaveVcf}
-                  className="animate-cta-pulse glass-orange-cta col-span-6 min-h-[46px] px-3 py-2.5 rounded-2xl active:scale-[0.98] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
+                  className="nx-btn-primary col-span-6 h-11 px-3 rounded-[10px] active:scale-[0.98] text-white font-medium text-[13px] flex items-center justify-center gap-2 transition-[background-color,transform] cursor-pointer whitespace-nowrap"
                 >
-                  <UserPlus className="w-4 h-4 shrink-0" />
+                  <UserPlus className="w-4 h-4 shrink-0" strokeWidth={1.65} />
                   <span>{t.saveContact}</span>
                 </button>
 
@@ -560,246 +564,218 @@ export default function App() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-panel glass-panel-hover col-span-4 min-h-[46px] px-3 py-2.5 rounded-2xl active:scale-[0.98] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all whitespace-nowrap hover:text-[#25D366]"
+                  className="nx-btn-quiet col-span-4 h-11 px-3 rounded-[10px] active:scale-[0.98] text-[#F3F5F8] font-medium text-[13px] flex items-center justify-center gap-2 transition-[background-color,border-color,transform] whitespace-nowrap"
                 >
-                  <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#25D366]" />
+                  <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#22C55E]" />
                   <span>{t.whatsapp}</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="glass-panel glass-panel-hover col-span-2 min-h-[46px] rounded-2xl active:scale-[0.98] text-white flex items-center justify-center transition-all cursor-pointer hover:text-[#F39C3D]"
+                  className="nx-btn-quiet col-span-2 h-11 rounded-[10px] active:scale-[0.98] text-[#A1AAB8] hover:text-[#F3F5F8] flex items-center justify-center transition-[background-color,border-color,color,transform] cursor-pointer"
                   aria-label="Share"
                 >
-                  <Share2 className="w-4 h-4 text-zinc-200" />
+                  <Share2 className="w-4 h-4" strokeWidth={1.65} />
                 </button>
               </div>
             </div>
 
             {/* -------------------------------------------------------------
-                3. PROFESSIONAL DIRECT CHANNELS (CLEAN VECTOR ICONS)
+                3. CONTACT CHANNELS (2 PHONES + DIRECT & COMPANY)
             ------------------------------------------------------------- */}
-            <div className="px-5 pt-4 pb-3 space-y-2">
-              {/* Direct Work Email: m.shaban@alia-bd.com */}
-              <div className="glass-panel glass-panel-hover rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 transition-all group">
+            <div className="p-5 space-y-2">
+              {/* Direct Email */}
+              <div className="nx-row h-11 rounded-[10px] px-3 flex items-center justify-between gap-2 transition-colors">
                 <a
                   href={`mailto:${CONTACT.personalEmail}`}
-                  className="flex items-center gap-3 min-w-0 flex-1 min-h-[38px]"
+                  className="flex items-center gap-2.5 min-w-0 flex-1"
                 >
-                  <div className="w-8 h-8 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-[#F39C3D] group-hover:bg-[#F39C3D]/10 transition-colors">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <span
-                    dir="ltr"
-                    className="text-sm font-bold font-mono-tabular text-white truncate group-hover:text-[#F39C3D] transition-colors"
-                  >
+                  <Mail className="w-4 h-4 text-[#6C7585] shrink-0" strokeWidth={1.65} />
+                  <span dir="ltr" className="text-[13px] font-medium font-mono-tabular text-[#F3F5F8] truncate">
                     {CONTACT.personalEmail}
                   </span>
                 </a>
                 <button
                   type="button"
                   onClick={() => handleCopy(CONTACT.personalEmail, 'direct-email')}
-                  className="w-8 h-8 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  className="w-7 h-7 rounded-[6px] text-[#6C7585] hover:text-[#F3F5F8] hover:bg-white/[0.06] flex items-center justify-center transition-colors cursor-pointer shrink-0"
                   aria-label="Copy Email"
                 >
                   {copiedId === 'direct-email' ? (
-                    <Check className="w-4 h-4 text-[#F39C3D]" />
+                    <Check className="w-3.5 h-3.5 text-[#60A5FA]" strokeWidth={1.75} />
                   ) : (
-                    <Copy className="w-3.5 h-3.5" />
+                    <Copy className="w-3.5 h-3.5" strokeWidth={1.65} />
                   )}
                 </button>
               </div>
 
-              {/* Direct Mobile + Personal LinkedIn in 2 Columns */}
+              {/* Two Direct Mobile Numbers */}
               <div className="grid grid-cols-2 gap-2">
                 {/* 01121891913 */}
-                <div className="glass-panel glass-panel-hover rounded-2xl px-3 py-2.5 flex items-center justify-between gap-1.5 transition-all group">
+                <div className="nx-row h-11 rounded-[10px] px-3 flex items-center justify-between gap-1.5 transition-colors">
                   <a
-                    href={`tel:+20${CONTACT.personalPhone.replace(/^0/, '')}`}
-                    className="flex items-center gap-2.5 min-w-0 flex-1 min-h-[38px]"
+                    href={`tel:+20${CONTACT.primaryPhone.replace(/^0/, '')}`}
+                    className="flex items-center gap-2 min-w-0 flex-1"
                   >
-                    <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-[#F39C3D] group-hover:bg-[#F39C3D]/10 transition-colors">
-                      <Phone className="w-3.5 h-3.5" />
-                    </div>
-                    <span
-                      dir="ltr"
-                      className="text-xs sm:text-sm font-bold font-mono-tabular text-white truncate group-hover:text-[#F39C3D] transition-colors"
-                    >
-                      {CONTACT.personalPhone}
+                    <Phone className="w-4 h-4 text-[#6C7585] shrink-0" strokeWidth={1.65} />
+                    <span dir="ltr" className="text-[12.5px] font-medium font-mono-tabular text-[#F3F5F8] truncate">
+                      {CONTACT.primaryPhone}
                     </span>
                   </a>
                   <button
                     type="button"
-                    onClick={() => handleCopy(CONTACT.personalPhone, 'direct-phone')}
-                    className="w-7 h-7 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors cursor-pointer shrink-0"
-                    aria-label="Copy Phone"
+                    onClick={() => handleCopy(CONTACT.primaryPhone, 'phone-1')}
+                    className="w-7 h-7 rounded-[6px] text-[#6C7585] hover:text-[#F3F5F8] hover:bg-white/[0.06] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                    aria-label="Copy Primary Phone"
                   >
-                    {copiedId === 'direct-phone' ? (
-                      <Check className="w-3.5 h-3.5 text-[#F39C3D]" />
+                    {copiedId === 'phone-1' ? (
+                      <Check className="w-3.5 h-3.5 text-[#60A5FA]" strokeWidth={1.75} />
                     ) : (
-                      <Copy className="w-3 h-3" />
+                      <Copy className="w-3.5 h-3.5" strokeWidth={1.65} />
                     )}
                   </button>
                 </div>
 
-                {/* LinkedIn: msalatmani */}
+                {/* 01100097686 */}
+                <div className="nx-row h-11 rounded-[10px] px-3 flex items-center justify-between gap-1.5 transition-colors">
+                  <a
+                    href={`tel:+20${CONTACT.secondaryPhone.replace(/^0/, '')}`}
+                    className="flex items-center gap-2 min-w-0 flex-1"
+                  >
+                    <Phone className="w-4 h-4 text-[#6C7585] shrink-0" strokeWidth={1.65} />
+                    <span dir="ltr" className="text-[12.5px] font-medium font-mono-tabular text-[#F3F5F8] truncate">
+                      {CONTACT.secondaryPhone}
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(CONTACT.secondaryPhone, 'phone-2')}
+                    className="w-7 h-7 rounded-[6px] text-[#6C7585] hover:text-[#F3F5F8] hover:bg-white/[0.06] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                    aria-label="Copy Secondary Phone"
+                  >
+                    {copiedId === 'phone-2' ? (
+                      <Check className="w-3.5 h-3.5 text-[#60A5FA]" strokeWidth={1.75} />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" strokeWidth={1.65} />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* LinkedIn + Website */}
+              <div className="grid grid-cols-2 gap-2">
                 <a
                   href={CONTACT.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-panel glass-panel-hover rounded-2xl px-3 py-2.5 flex items-center justify-between gap-1.5 min-h-[38px] transition-all group"
+                  className="nx-row h-11 rounded-[10px] px-3 flex items-center justify-between gap-1.5 transition-colors"
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-[#0A66C2] group-hover:bg-[#0A66C2]/15 transition-colors">
-                      <Linkedin className="w-3.5 h-3.5" />
-                    </div>
-                    <span dir="ltr" className="text-xs sm:text-sm font-bold text-white truncate group-hover:text-[#F39C3D] transition-colors">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Linkedin className="w-4 h-4 text-[#6C7585] shrink-0" strokeWidth={1.65} />
+                    <span dir="ltr" className="text-[12.5px] font-medium text-[#F3F5F8] truncate">
                       in/{CONTACT.linkedinHandle}
                     </span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#F39C3D] shrink-0" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#6C7585] shrink-0" strokeWidth={1.65} />
+                </a>
+
+                <a
+                  href={`https://${CONTACT.website}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nx-row h-11 rounded-[10px] px-3 flex items-center justify-between gap-1.5 transition-colors"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Globe className="w-4 h-4 text-[#6C7585] shrink-0" strokeWidth={1.65} />
+                    <span dir="ltr" className="text-[12.5px] font-medium font-mono-tabular text-[#F3F5F8] truncate">
+                      {CONTACT.website}
+                    </span>
+                  </div>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#6C7585] shrink-0" strokeWidth={1.65} />
                 </a>
               </div>
-            </div>
 
-            {/* -------------------------------------------------------------
-                4. COMPACT COMPANY CHANNELS & SOCIALS
-            ------------------------------------------------------------- */}
-            <div className="px-5 py-3.5 border-t border-white/10 space-y-2">
-              <div className="grid grid-cols-2 gap-2">
-                <a
-                  href={`tel:+20${CONTACT.companyPhone.replace(/^0/, '')}`}
-                  className="glass-panel glass-panel-hover rounded-2xl px-3 py-2.5 flex items-center gap-2.5 transition-all group"
-                >
-                  <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-[#F39C3D]">
-                    <PhoneCall className="w-3.5 h-3.5" />
-                  </div>
-                  <span dir="ltr" className="text-xs font-bold font-mono-tabular text-white group-hover:text-[#F39C3D] transition-colors">
-                    {CONTACT.companyPhone}
-                  </span>
-                </a>
-
+              {/* Company Email */}
+              <div className="nx-row h-11 rounded-[10px] px-3 flex items-center justify-between gap-2 transition-colors">
                 <a
                   href={`mailto:${CONTACT.companyEmail}`}
-                  className="glass-panel glass-panel-hover rounded-2xl px-3 py-2.5 flex items-center gap-2.5 transition-all group"
+                  className="flex items-center gap-2.5 min-w-0 flex-1"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-[#F39C3D]">
-                    <Building2 className="w-3.5 h-3.5" />
-                  </div>
-                  <span dir="ltr" className="text-xs font-bold text-white truncate group-hover:text-[#F39C3D] transition-colors">
+                  <Building2 className="w-4 h-4 text-[#6C7585] shrink-0" strokeWidth={1.65} />
+                  <span dir="ltr" className="text-[13px] font-medium font-mono-tabular text-[#A1AAB8] truncate">
                     {CONTACT.companyEmail}
                   </span>
                 </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(CONTACT.companyEmail, 'company-email')}
+                  className="w-7 h-7 rounded-[6px] text-[#6C7585] hover:text-[#F3F5F8] hover:bg-white/[0.06] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  aria-label="Copy Company Email"
+                >
+                  {copiedId === 'company-email' ? (
+                    <Check className="w-3.5 h-3.5 text-[#60A5FA]" strokeWidth={1.75} />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" strokeWidth={1.65} />
+                  )}
+                </button>
               </div>
 
-              {/* Website + Portfolio PDF + Socials */}
-              <div className="glass-panel rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-3 min-w-0">
-                  <a
-                    href={`https://${CONTACT.website}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-[#F39C3D] transition-colors"
-                  >
-                    <Globe className="w-3.5 h-3.5 text-[#F39C3D] shrink-0" />
-                    <span dir="ltr">{CONTACT.website}</span>
-                  </a>
-
-                  <span className="text-white/20" aria-hidden="true">
-                    |
-                  </span>
-
-                  <a
-                    href={ASSETS.portfolioPdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#F39C3D] hover:underline whitespace-nowrap"
-                  >
-                    <FileText className="w-3.5 h-3.5 shrink-0" />
-                    <span>{t.portfolio}</span>
-                  </a>
-                </div>
-
-                <div className="flex items-center gap-1 shrink-0">
-                  <a
-                    href={CONTACT.socials.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-7 h-7 rounded-lg glass-pill-btn hover:border-[#F39C3D] text-zinc-200 hover:text-[#F39C3D] flex items-center justify-center transition-colors"
-                    aria-label="ALIA LinkedIn"
-                  >
-                    <Linkedin className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href={CONTACT.socials.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-7 h-7 rounded-lg glass-pill-btn hover:border-[#F39C3D] text-zinc-200 hover:text-[#F39C3D] flex items-center justify-center transition-colors"
-                    aria-label="ALIA Facebook"
-                  >
-                    <Facebook className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href={CONTACT.socials.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-7 h-7 rounded-lg glass-pill-btn hover:border-[#F39C3D] text-zinc-200 hover:text-[#F39C3D] flex items-center justify-center transition-colors"
-                    aria-label="ALIA Instagram"
-                  >
-                    <Instagram className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-
-              {/* Cairo Location */}
+              {/* Clean Shortened HQ Location */}
               <a
                 href={googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block glass-panel glass-panel-hover rounded-2xl px-3.5 py-2.5 transition-all group"
+                className="nx-row h-11 rounded-[10px] px-3 flex items-center justify-between gap-2 transition-colors"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-[#F39C3D]">
-                      <MapPin className="w-3.5 h-3.5" />
-                    </div>
-                    <span className="text-xs font-bold text-zinc-200 truncate group-hover:text-[#F39C3D] transition-colors">
-                      {t.address}
-                    </span>
-                  </div>
-                  <ExternalLink className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#F39C3D] transition-colors shrink-0" />
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <MapPin className="w-4 h-4 text-[#6C7585] shrink-0" strokeWidth={1.65} />
+                  <span className="text-[12.5px] font-normal text-[#A1AAB8] truncate">
+                    {t.address}
+                  </span>
                 </div>
+                <ExternalLink className="w-3.5 h-3.5 text-[#6C7585] shrink-0" strokeWidth={1.65} />
               </a>
             </div>
 
             {/* -------------------------------------------------------------
-                5. THE 5 ENGINES (VECTOR TABS + 3D VISUAL CARD)
+                4. THE 5 MODULES (ONE BRIGHT EDITORIAL MOMENT)
             ------------------------------------------------------------- */}
-            <div className="px-5 pt-3.5 pb-5 border-t border-white/10 bg-black/20">
+            <div className="p-5 border-t border-white/[0.08] bg-[#0E1117]">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-medium text-[#A1AAB8]">
+                  {t.modulesHeader}
+                </span>
+                <span dir="ltr" className="text-[11px] font-mono-tabular text-[#6C7585]">
+                  M-01 / M-05
+                </span>
+              </div>
+
+              {/* 5 Module Tabs */}
               <div className="grid grid-cols-5 gap-1.5" role="tablist">
-                {ENGINES.map((eng) => {
-                  const active = selectedEngineId === eng.id;
-                  const label = isAr ? eng.ar.name : eng.en.name;
-                  const EngineTabIcon = eng.icon;
+                {MODULES.map((mod) => {
+                  const active = selectedModuleId === mod.id;
+                  const label = isAr ? mod.ar.tab : mod.en.tab;
+                  const ModIcon = mod.icon;
 
                   return (
                     <button
-                      key={eng.id}
+                      key={mod.id}
                       type="button"
                       role="tab"
                       aria-selected={active}
-                      onClick={() => setSelectedEngineId(eng.id)}
-                      className={`min-h-[56px] py-1.5 px-1 rounded-2xl flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                      onClick={() => setSelectedModuleId(mod.id)}
+                      className={`h-[56px] py-1.5 px-1 rounded-[10px] flex flex-col items-center justify-center gap-1.5 transition-colors cursor-pointer border ${
                         active
-                          ? 'glass-orange-cta text-white shadow-lg'
-                          : 'glass-panel text-zinc-400 hover:text-white'
+                          ? 'bg-[#1D5EEB] border-[#3B82F6] text-white'
+                          : 'bg-[#171B24] border-white/[0.08] text-[#A1AAB8] hover:text-[#F3F5F8] hover:border-white/[0.15]'
                       }`}
                     >
-                      <EngineTabIcon
-                        className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#F39C3D]'}`}
+                      <ModIcon
+                        className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#6C7585]'}`}
+                        strokeWidth={1.65}
                       />
-                      <span className="text-[10px] font-bold tracking-tight truncate max-w-full px-0.5">
+                      <span className="text-[11px] font-medium truncate max-w-full px-0.5">
                         {label}
                       </span>
                     </button>
@@ -807,181 +783,186 @@ export default function App() {
                 })}
               </div>
 
-              {/* Visual Engine Glass Card */}
-              <div className="mt-2.5 rounded-2xl glass-panel overflow-hidden">
-                <div className="relative h-32 w-full bg-zinc-950 overflow-hidden">
+              {/* Bright Editorial Showcase Card */}
+              <div className="mt-3 rounded-[14px] border border-white/[0.08] overflow-hidden bg-[#12151C]">
+                <div className="relative h-40 w-full bg-white flex items-center justify-center p-3">
                   <img
-                    key={selectedEngine.image}
-                    src={selectedEngine.image}
-                    alt={engineCopy.title}
+                    key={selectedModule.image}
+                    src={selectedModule.image}
+                    alt={moduleCopy.title}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-center transition-opacity duration-300"
+                    className="max-h-full max-w-full object-contain transition-opacity duration-200"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex items-end justify-between p-3">
-                    <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-lg bg-black/60 border border-white/20 backdrop-blur-md flex items-center justify-center text-[#F39C3D]">
-                        <SelectedIcon className="w-3.5 h-3.5" />
-                      </div>
-                      <h3 className="text-xs sm:text-sm font-extrabold text-white">
-                        {engineCopy.title}
-                      </h3>
-                    </div>
-                    <span className="text-[11px] font-mono-tabular font-bold text-[#F39C3D] px-2 py-0.5 rounded-md bg-black/50 border border-[#F39C3D]/30">
-                      {selectedEngine.number}
-                    </span>
-                  </div>
+                  <span
+                    dir="ltr"
+                    className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-[#0F172A] text-[#F3F5F8] text-[11px] font-mono-tabular font-medium"
+                  >
+                    <span>{selectedModule.code}</span>
+                    <span className="text-[#6C7585]">/</span>
+                    <span className="text-[#93C5FD]">{selectedModule.tag}</span>
+                  </span>
                 </div>
 
-                <div className="p-3.5">
-                  <p className="text-xs text-zinc-300 font-medium leading-relaxed">
-                    {engineCopy.summary}
+                <div className="p-4">
+                  <div className="flex items-center gap-2">
+                    <SelectedIcon className="w-4 h-4 text-[#60A5FA] shrink-0" strokeWidth={1.65} />
+                    <h3 className="text-[14px] font-semibold text-[#F3F5F8] leading-snug">
+                      {moduleCopy.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-[12.5px] font-normal text-[#A1AAB8] mt-1.5 leading-relaxed">
+                    {moduleCopy.summary}
                   </p>
 
-                  <div className="mt-2.5 pt-2 border-t border-white/10 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-                    {engineCopy.tags.map((tag, i) => (
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                    {moduleCopy.deliverables.map((item, i) => (
                       <span
                         key={i}
-                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-white/5 border border-white/10 text-[#F39C3D] text-[10px]"
+                        className="inline-flex items-center gap-1.5 px-2 py-1 rounded-[6px] bg-[#171B24] border border-white/[0.07] text-[#D4DAE4] text-[11px] font-normal"
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#E06D2B]" />
-                        {tag}
+                        <Check className="w-3 h-3 text-[#60A5FA] shrink-0" strokeWidth={1.75} />
+                        <span>{item}</span>
                       </span>
                     ))}
+                  </div>
+
+                  <div className="mt-3 pt-2.5 border-t border-white/[0.07] flex items-center gap-1.5 text-[12px]">
+                    <span className="font-medium text-[#60A5FA]">{t.outcomeLabel}</span>
+                    <span className="font-normal text-[#D4DAE4]">{moduleCopy.outcome}</span>
                   </div>
                 </div>
               </div>
 
-              {/* Single Quiet Group Footer Line */}
-              <div className="mt-4 text-center text-[10px] font-semibold text-zinc-500">
+              {/* Quiet Footer */}
+              <div className="mt-4 text-center text-[11px] font-normal text-[#6C7585]">
                 {t.footerGroup}
               </div>
             </div>
           </article>
 
           {/* ===============================================================
-              BACK FACE OF GLASS CARD (CLEAN PRODUCTION QR PASS)
+              BACK FACE (QR PASS)
           =============================================================== */}
           <article
             aria-hidden={!isFlipped}
-            className={`card-face card-face-back w-full glass-shell rounded-[32px] overflow-hidden transition-opacity duration-300 ${
+            className={`card-face card-face-back w-full nx-card rounded-[20px] overflow-hidden transition-opacity duration-300 ${
               isFlipped
                 ? 'opacity-100 pointer-events-auto'
                 : 'opacity-0 pointer-events-none h-0 overflow-hidden'
             }`}
           >
-            <div className="px-5 pt-5 pb-6 text-center relative">
-              {/* Top Bar on Back Face */}
-              <div className="relative z-10 flex items-center justify-between mb-5">
-                <div className="bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/40 shadow-sm inline-flex items-center">
-                  <img
-                    src={ASSETS.logo}
-                    alt="ALIA"
-                    referrerPolicy="no-referrer"
-                    className="h-7 w-auto object-contain"
-                  />
-                </div>
+            <div className="p-5 text-center">
+              {/* Top Bar */}
+              <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.06]">
+                <NisronixBrandMark isAr={isAr} />
 
                 <button
                   type="button"
                   onClick={() => handleFlipToggle(false)}
-                  className="animate-flip-pulse glass-orange-cta min-h-[38px] px-3.5 py-1.5 rounded-xl text-white text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer"
+                  className="nx-btn-quiet h-9 px-3 rounded-[10px] text-[#F3F5F8] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
+                  <RotateCcw className="w-3.5 h-3.5 text-[#A1AAB8]" strokeWidth={1.65} />
                   <span>{t.backBtn}</span>
                 </button>
               </div>
 
-              {/* QR Mode Segmented Switcher */}
-              <div className="inline-flex items-center gap-1 p-1 rounded-xl glass-panel mb-4">
+              {/* QR Mode Switcher */}
+              <div className="inline-flex items-center gap-1 p-1 rounded-[10px] bg-[#171B24] border border-white/[0.08] mb-5">
                 <button
                   type="button"
                   onClick={() => setQrMode('url')}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] text-xs font-medium transition-colors cursor-pointer ${
                     qrMode === 'url'
-                      ? 'bg-[#E06D2B] text-white shadow-xs'
-                      : 'text-zinc-300 hover:text-white'
+                      ? 'bg-[#1D5EEB] text-white'
+                      : 'text-[#A1AAB8] hover:text-[#F3F5F8]'
                   }`}
                 >
-                  <Globe className="w-3.5 h-3.5" />
+                  <Globe className="w-3.5 h-3.5" strokeWidth={1.65} />
                   <span>{t.qrModeUrl}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setQrMode('vcard')}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] text-xs font-medium transition-colors cursor-pointer ${
                     qrMode === 'vcard'
-                      ? 'bg-[#E06D2B] text-white shadow-xs'
-                      : 'text-zinc-300 hover:text-white'
+                      ? 'bg-[#1D5EEB] text-white'
+                      : 'text-[#A1AAB8] hover:text-[#F3F5F8]'
                   }`}
                 >
-                  <UserCheck className="w-3.5 h-3.5" />
+                  <UserCheck className="w-3.5 h-3.5" strokeWidth={1.65} />
                   <span>{t.qrModeVcard}</span>
                 </button>
               </div>
 
               {/* Scannable QR Code */}
-              <div className="py-1 flex flex-col items-center">
+              <div className="flex flex-col items-center">
                 <ScannableBrandedQrCode
                   value={qrValue}
-                  logoUrl={ASSETS.logo}
-                  size={216}
+                  logoUrl={ASSETS.logoDark}
+                  size={208}
                 />
-                <h2 className="text-lg font-extrabold text-white mt-4">{t.name}</h2>
-                <p className="text-xs font-bold text-[#F39C3D] mt-0.5">{t.title}</p>
-                <div className="inline-flex items-center gap-1.5 text-xs text-zinc-400 mt-1.5">
-                  <Scan className="w-3.5 h-3.5 text-zinc-400" />
+                <div className="mt-4 flex items-center justify-center gap-2">
+                  <h2 className="text-[17px] font-semibold text-[#F3F5F8]">{t.name}</h2>
+                  <span
+                    dir="ltr"
+                    className="font-mono-tabular text-[11px] font-medium text-[#60A5FA] px-2 py-0.5 rounded-[6px] bg-[#1D5EEB]/15 border border-[#1D5EEB]/30"
+                  >
+                    {t.title}
+                  </span>
+                </div>
+                <p className="text-xs font-normal text-[#A1AAB8] mt-1">{t.companySub}</p>
+                <div className="inline-flex items-center gap-1.5 text-xs text-[#6C7585] mt-1.5">
+                  <Scan className="w-3.5 h-3.5" strokeWidth={1.65} />
                   <span>{t.qrHint}</span>
                 </div>
               </div>
 
-              {/* Compact Vector Credentials Recap */}
-              <div className="mt-5 rounded-2xl glass-panel p-3.5 space-y-2 text-xs">
-                <div className="flex items-center justify-between py-1 border-b border-white/10">
-                  <div className="flex items-center gap-2 text-zinc-400">
-                    <Mail className="w-3.5 h-3.5 text-[#F39C3D]" />
-                    <span>{t.emailLabel}</span>
-                  </div>
-                  <span dir="ltr" className="font-mono-tabular font-bold text-white">
+              {/* Credentials Recap (Both Phones) */}
+              <div className="mt-5 rounded-[12px] bg-[#171B24] border border-white/[0.08] px-4 py-2 text-xs">
+                <div className="flex items-center justify-between py-2 border-b border-white/[0.06]">
+                  <span className="text-[#6C7585]">{t.emailLabel}</span>
+                  <span dir="ltr" className="font-mono-tabular font-medium text-[#F3F5F8]">
                     {CONTACT.personalEmail}
                   </span>
                 </div>
-                <div className="flex items-center justify-between py-1 border-b border-white/10">
-                  <div className="flex items-center gap-2 text-zinc-400">
-                    <Phone className="w-3.5 h-3.5 text-[#F39C3D]" />
-                    <span>{t.phoneLabel}</span>
-                  </div>
-                  <span dir="ltr" className="font-mono-tabular font-bold text-white">
-                    {CONTACT.personalPhone}
+                <div className="flex items-center justify-between py-2 border-b border-white/[0.06]">
+                  <span className="text-[#6C7585]">{t.phone1Label}</span>
+                  <span dir="ltr" className="font-mono-tabular font-medium text-[#F3F5F8]">
+                    {CONTACT.primaryPhone}
                   </span>
                 </div>
-                <div className="flex items-center justify-between py-1">
-                  <div className="flex items-center gap-2 text-zinc-400">
-                    <Linkedin className="w-3.5 h-3.5 text-[#0A66C2]" />
-                    <span>LinkedIn</span>
-                  </div>
-                  <span dir="ltr" className="font-mono-tabular font-bold text-[#F39C3D]">
-                    in/{CONTACT.linkedinHandle}
+                <div className="flex items-center justify-between py-2 border-b border-white/[0.06]">
+                  <span className="text-[#6C7585]">{t.phone2Label}</span>
+                  <span dir="ltr" className="font-mono-tabular font-medium text-[#F3F5F8]">
+                    {CONTACT.secondaryPhone}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between py-2">
+                  <span className="text-[#6C7585]">{t.websiteLabel}</span>
+                  <span dir="ltr" className="font-mono-tabular font-medium text-[#60A5FA]">
+                    {CONTACT.website}
                   </span>
                 </div>
               </div>
 
-              {/* Clean Action Buttons */}
-              <div className="mt-4 grid grid-cols-2 gap-2.5">
+              {/* Actions */}
+              <div className="mt-4 grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={handleSaveVcf}
-                  className="animate-cta-pulse glass-orange-cta min-h-[46px] px-4 py-2.5 rounded-2xl text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="nx-btn-primary h-11 px-4 rounded-[10px] text-white font-medium text-[13px] flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  <UserPlus className="w-4 h-4" />
+                  <UserPlus className="w-4 h-4" strokeWidth={1.65} />
                   <span>{t.saveContact}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleCopy(window.location.href, 'back-copy')}
-                  className="glass-panel glass-panel-hover min-h-[46px] px-4 py-2.5 rounded-2xl text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="nx-btn-quiet h-11 px-4 rounded-[10px] text-[#F3F5F8] font-medium text-[13px] flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  <Copy className="w-4 h-4" />
+                  <Copy className="w-4 h-4 text-[#A1AAB8]" strokeWidth={1.65} />
                   <span>{t.copyLink}</span>
                 </button>
               </div>
