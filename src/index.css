@@ -1,91 +1,288 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --font-display: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
-    --font-sans: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-ar: 'IBM Plex Sans Arabic', system-ui, sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
-    --nx-bg: #0B0D11;
-    --nx-surface: #12151C;
-    --nx-surface-raised: #171B24;
-    --nx-border: rgba(255, 255, 255, 0.08);
-    --nx-border-hover: rgba(255, 255, 255, 0.16);
-    --nx-text-primary: #F3F5F8;
-    --nx-text-secondary: #A1AAB8;
-    --nx-text-muted: #6C7585;
-    --nx-accent: #1D5EEB;
-    --nx-accent-hover: #2563EB;
-    --nx-accent-ink: #60A5FA;
-  }
+/* Spatial Mirror-Glass Optical Layering System — Nisronix Edition */
+:root {
+  --nx-obsidian: #14161B;
+  --nx-obsidian-elevated: #1E222B;
+  --nx-cobalt: #1D5EEB;
+  --nx-cobalt-hover: #1649BA;
+  --nx-cobalt-subtle: #EFF4FF;
+  --nx-canvas: #ECEFF6;
+  --nx-surface: #FFFFFF;
+  --nx-border: #E2E8F0;
+  --nx-border-strong: #CBD5E1;
 
+  --nx-text-main: #0F172A;
+  --nx-text-secondary: #334155;
+  --nx-text-muted: #475569;
+
+  --nx-font-ar: 'Cairo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --nx-font-en: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --nx-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --nx-radius-md: 12px;
+  --nx-radius-lg: 18px;
+  --nx-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
   html, body {
-    font-family: var(--font-sans);
-    background-color: var(--nx-bg);
-    color: var(--nx-text-primary);
+    font-family: var(--nx-font-en);
     scroll-behavior: smooth;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
   }
 
-  h1, h2, h3, h4, .font-display {
-    font-family: var(--font-display);
+  [dir="rtl"] {
+    font-family: var(--nx-font-ar);
+    letter-spacing: 0 !important;
+    line-height: 1.55;
   }
 
-  .font-ar {
-    font-family: var(--font-ar);
+  [dir="ltr"] {
+    font-family: var(--nx-font-en);
+    line-height: 1.5;
   }
 
   .font-mono-tabular {
-    font-family: var(--font-mono);
+    font-family: var(--nx-font-mono);
     font-variant-numeric: tabular-nums;
   }
 }
 
-/* Quiet architectural surface steps — zero glows, zero blobs, zero hue gradients */
-.nx-card {
-  background-color: var(--nx-surface);
-  border: 1px solid var(--nx-border);
-  box-shadow: 0 20px 48px -24px rgba(0, 0, 0, 0.7);
+/* ── Ambient Animated Backdrop Keyframes ──────────────────────────────────── */
+@keyframes nxOrbFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(28px, -24px, 0) scale(1.06); }
 }
 
-.nx-row {
-  background-color: var(--nx-surface-raised);
-  border: 1px solid var(--nx-border);
+@keyframes nxOrbFloatReverse {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-26px, 22px, 0) scale(0.96); }
 }
 
-.nx-row:hover {
-  background-color: #1C212C;
-  border-color: var(--nx-border-hover);
+@keyframes nxSquareDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(var(--nx-rot, 12deg)) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) rotate(calc(var(--nx-rot, 12deg) + 9deg)) scale(1.06);
+    opacity: 0.96;
+  }
 }
 
-.nx-btn-quiet {
-  background-color: var(--nx-surface-raised);
-  border: 1px solid var(--nx-border);
+.nx-orb-float-slow { animation: nxOrbFloat 19s ease-in-out infinite; will-change: transform; }
+.nx-orb-float-reverse { animation: nxOrbFloatReverse 23s ease-in-out infinite; will-change: transform; }
+.nx-square-drift { animation: nxSquareDrift 16s ease-in-out infinite; will-change: transform, opacity; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-orb-float-slow, .nx-orb-float-reverse, .nx-square-drift {
+    animation: none !important;
+  }
 }
 
-.nx-btn-quiet:hover {
-  background-color: #1E2430;
-  border-color: var(--nx-border-hover);
+/* ── Spatial Architectural Grid ───────────────────────────────────────────── */
+.nx-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(29, 94, 235, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 94, 235, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.nx-btn-primary {
-  background-color: var(--nx-accent);
+.nx-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(96, 165, 250, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── Frosted Chrome & Floating Bottom Dock (Light + Dark) ─────────────────── */
+.nx-glass-chrome-light {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.64) 100%);
+  backdrop-filter: blur(26px) saturate(210%);
+  -webkit-backdrop-filter: blur(26px) saturate(210%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 10px 28px -8px rgba(15, 23, 42, 0.09);
+}
+
+.nx-glass-chrome-dark {
+  background: linear-gradient(180deg, rgba(20, 24, 36, 0.82) 0%, rgba(14, 17, 26, 0.72) 100%);
+  backdrop-filter: blur(26px) saturate(200%);
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 14px 32px -10px rgba(0, 0, 0, 0.65);
+}
+
+.nx-glass-dock-light {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.62) 100%);
+  backdrop-filter: blur(28px) saturate(215%);
+  -webkit-backdrop-filter: blur(28px) saturate(215%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 18px 40px -8px rgba(15, 23, 42, 0.18),
+    0 2px 10px rgba(29, 94, 235, 0.10),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.nx-glass-dock-dark {
+  background: linear-gradient(135deg, rgba(24, 29, 44, 0.82) 0%, rgba(15, 18, 28, 0.74) 100%);
+  backdrop-filter: blur(28px) saturate(215%);
+  -webkit-backdrop-filter: blur(28px) saturate(215%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 20px 44px -8px rgba(0, 0, 0, 0.72),
+    0 2px 12px rgba(29, 94, 235, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* ── Optical Mirror-Glass Cards (Light + Dark) ────────────────────────────── */
+.spatial-glass,
+.mirror-glass {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.56) 52%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  backdrop-filter: blur(28px) saturate(210%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow:
+    0 18px 42px -12px rgba(15, 23, 42, 0.12),
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(203, 213, 225, 0.40);
+  transition: transform 0.22s var(--nx-ease-spring), box-shadow 0.22s var(--nx-ease-spring), border-color 0.22s var(--nx-ease-spring);
+}
+
+.mirror-glass-dark {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(28, 34, 52, 0.72) 0%,
+    rgba(16, 20, 32, 0.62) 52%,
+    rgba(22, 27, 42, 0.74) 100%
+  );
+  backdrop-filter: blur(28px) saturate(210%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 24px 56px -14px rgba(0, 0, 0, 0.75),
+    0 2px 8px rgba(29, 94, 235, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  transition: transform 0.22s var(--nx-ease-spring), box-shadow 0.22s var(--nx-ease-spring), border-color 0.22s var(--nx-ease-spring);
+}
+
+.mirror-subtile-light {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 250, 252, 0.62) 100%);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 4px 14px -4px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.mirror-subtile-dark {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 6px 16px -4px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
-.nx-btn-primary:hover {
-  background-color: var(--nx-accent-hover);
+.surface-specular:hover {
+  border-color: rgba(29, 94, 235, 0.38);
+  box-shadow:
+    0 18px 36px -12px rgba(15, 23, 42, 0.15),
+    0 4px 12px rgba(29, 94, 235, 0.12),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
 }
 
-/* 3D Card Flip Perspective & Clean Hardware-Accelerated Transition */
+.surface-specular-dark:hover {
+  border-color: rgba(96, 165, 250, 0.45);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(29, 94, 235, 0.10) 100%);
+  box-shadow:
+    0 16px 32px -10px rgba(0, 0, 0, 0.5),
+    0 4px 12px rgba(29, 94, 235, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+/* ── Metric Capsule (Arabic-safe letter spacing) ───────────────────────────── */
+.metric-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0 !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0F172A;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.metric-capsule-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 9999px;
+  background: rgba(29, 94, 235, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.32);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0 !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #BFDBFE;
+}
+
+@layer components {
+  .nx-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 0.85rem;
+    background: linear-gradient(135deg, #1D5EEB 0%, #1649BA 100%);
+    color: #FFFFFF;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow:
+      0 10px 22px -6px rgba(29, 94, 235, 0.48),
+      inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+
+  .nx-btn-primary:hover {
+    filter: brightness(1.06);
+    box-shadow:
+      0 14px 28px -6px rgba(29, 94, 235, 0.56),
+      inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  }
+}
+
+/* ── 3D Card Flip Perspective & Smooth Spring Flip ────────────────────────── */
 .perspective-stage {
   perspective: 1600px;
 }
 
 .flip-card-inner {
   transform-style: preserve-3d;
-  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.64s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 

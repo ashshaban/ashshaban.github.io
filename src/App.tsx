@@ -3,8 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   Copy,
   Check,
@@ -27,6 +28,8 @@ import {
   UserPlus,
   UserCheck,
   Scan,
+  Sun,
+  Moon,
   LucideIcon,
 } from 'lucide-react';
 
@@ -52,6 +55,7 @@ function WhatsAppIcon({ className = 'w-4 h-4' }: { className?: string }) {
 // ============================================================================
 
 export type Language = 'ar' | 'en';
+export type SurfaceTheme = 'light' | 'dark';
 export type ModuleId = 'workflows' | 'agents' | 'knowledge' | 'analytics' | 'integration';
 export type QrMode = 'url' | 'vcard';
 
@@ -78,7 +82,7 @@ export interface NisronixModuleItem {
 }
 
 // ============================================================================
-// NISRONIX ASSETS & CONTACT DATA
+// NISRONIX ASSETS & OFFICIAL CONTACT DATA
 // ============================================================================
 
 const ASSETS = {
@@ -208,6 +212,73 @@ const MODULES: NisronixModuleItem[] = [
 ];
 
 // ============================================================================
+// SPATIAL AMBIENT BACKDROP (OPTICAL REFRACTION LAYER)
+// ============================================================================
+
+function SpatialAmbientBackdrop({ isDark }: { isDark: boolean }) {
+  return (
+    <div
+      className={`fixed inset-0 pointer-events-none overflow-hidden z-0 transition-colors duration-500 ${
+        isDark ? 'bg-[#090B12] nx-grid-dark' : 'bg-[#ECEFF6] nx-grid-light'
+      }`}
+      aria-hidden="true"
+    >
+      {/* Chromatic Ambient Orbs */}
+      <div
+        className={`nx-orb-float-slow absolute -top-28 -right-20 w-[440px] h-[440px] rounded-full blur-[95px] ${
+          isDark ? 'opacity-35' : 'opacity-45'
+        }`}
+        style={{
+          background: 'radial-gradient(circle, rgba(29,94,235,0.65) 0%, rgba(29,94,235,0) 70%)',
+        }}
+      />
+      <div
+        className={`nx-orb-float-reverse absolute top-1/3 -left-24 w-[380px] h-[380px] rounded-full blur-[95px] ${
+          isDark ? 'opacity-28' : 'opacity-40'
+        }`}
+        style={{
+          background: 'radial-gradient(circle, rgba(56,189,248,0.65) 0%, rgba(56,189,248,0) 70%)',
+        }}
+      />
+      <div
+        className={`nx-orb-float-slow absolute -bottom-24 right-1/4 w-[420px] h-[420px] rounded-full blur-[95px] ${
+          isDark ? 'opacity-25' : 'opacity-35'
+        }`}
+        style={{
+          background: 'radial-gradient(circle, rgba(99,102,241,0.5) 0%, rgba(99,102,241,0) 70%)',
+        }}
+      />
+
+      {/* Drifting Blurred Geometric Mirror Squares for Optical Glass Refraction */}
+      <div
+        className={`nx-square-drift absolute top-[12%] left-[8%] sm:left-[18%] w-36 h-36 rounded-3xl blur-[18px] ${
+          isDark
+            ? 'bg-gradient-to-br from-[#1D5EEB]/40 to-[#38BDF8]/20 border border-white/10'
+            : 'bg-gradient-to-br from-[#1D5EEB]/30 to-[#38BDF8]/25 border border-white/60'
+        }`}
+        style={{ '--nx-rot': '14deg' } as React.CSSProperties}
+      />
+      <div
+        className={`nx-square-drift absolute top-[46%] right-[6%] sm:right-[16%] w-44 h-44 rounded-[30px] blur-[22px] ${
+          isDark
+            ? 'bg-gradient-to-tr from-[#38BDF8]/30 to-[#6366F1]/25 border border-white/10'
+            : 'bg-gradient-to-tr from-[#38BDF8]/35 to-[#1D5EEB]/22 border border-white/70'
+        }`}
+        style={{ '--nx-rot': '-18deg', animationDelay: '-6s' } as React.CSSProperties}
+      />
+      <div
+        className={`nx-square-drift absolute bottom-[14%] left-[12%] sm:left-[24%] w-32 h-32 rounded-2xl blur-[16px] ${
+          isDark
+            ? 'bg-gradient-to-br from-[#60A5FA]/30 to-[#1D5EEB]/20 border border-white/10'
+            : 'bg-gradient-to-br from-[#1D5EEB]/26 to-[#93C5FD]/35 border border-white/70'
+        }`}
+        style={{ '--nx-rot': '24deg', animationDelay: '-11s' } as React.CSSProperties}
+      />
+    </div>
+  );
+}
+
+// ============================================================================
 // REAL ISO-COMPLIANT SCANNABLE QR CODE (REED-SOLOMON LEVEL H)
 // ============================================================================
 
@@ -215,14 +286,20 @@ function ScannableBrandedQrCode({
   value,
   logoUrl,
   size = 208,
+  isDark,
 }: {
   value: string;
   logoUrl: string;
   size?: number;
+  isDark: boolean;
 }) {
   return (
-    <div className="p-2 rounded-[20px] nx-row inline-flex items-center justify-center">
-      <div className="relative inline-flex items-center justify-center rounded-[14px] bg-white p-4">
+    <div
+      className={`p-2.5 rounded-[26px] inline-flex items-center justify-center ${
+        isDark ? 'mirror-subtile-dark' : 'mirror-subtile-light'
+      }`}
+    >
+      <div className="relative inline-flex items-center justify-center rounded-2xl bg-white p-4 shadow-md border border-slate-200/80">
         <QRCodeSVG
           value={value}
           size={size}
@@ -243,25 +320,34 @@ function ScannableBrandedQrCode({
 }
 
 // ============================================================================
-// QUIET NISRONIX BRAND MARK
+// SPATIAL TOP BRAND MARK
 // ============================================================================
 
-function NisronixBrandMark({ isAr }: { isAr: boolean }) {
+function NisronixBrandBadge({ isAr, isDark }: { isAr: boolean; isDark: boolean }) {
   return (
     <div className="inline-flex items-center gap-2.5">
-      <div className="w-9 h-9 rounded-[10px] bg-[#171B24] border border-white/[0.08] flex items-center justify-center p-1.5 shrink-0">
+      <div className="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-center p-1.5 shrink-0">
         <img
-          src={ASSETS.logoLight}
+          src={ASSETS.logoDark}
           alt="Nisronix"
           referrerPolicy="no-referrer"
           className="w-full h-full object-contain"
         />
       </div>
       <div className="flex flex-col leading-none text-start">
-        <span dir="ltr" className="font-display text-[15px] font-semibold text-[#F3F5F8]">
+        <span
+          dir="ltr"
+          className={`text-[14px] font-extrabold tracking-tight ${
+            isDark ? 'text-white' : 'text-[#0F172A]'
+          }`}
+        >
           Nisronix
         </span>
-        <span className="text-[11px] font-normal text-[#A1AAB8] mt-1">
+        <span
+          className={`text-[10.5px] font-semibold mt-0.5 ${
+            isDark ? 'text-[#60A5FA]' : 'text-[#1D5EEB]'
+          }`}
+        >
           {isAr ? 'أنظمة ذكية و AI' : 'Smart Systems & AI'}
         </span>
       </div>
@@ -270,12 +356,19 @@ function NisronixBrandMark({ isAr }: { isAr: boolean }) {
 }
 
 // ============================================================================
-// MAIN NISRONIX EXECUTIVE DIGITAL BUSINESS CARD
+// MAIN SPATIAL MIRROR-GLASS EXECUTIVE DIGITAL BUSINESS CARD
 // ============================================================================
 
 export default function App() {
   const [lang, setLang] = useState<Language>('ar');
   const isAr = lang === 'ar';
+
+  const [theme, setTheme] = useState<SurfaceTheme>('light');
+  const isDark = theme === 'dark';
+
+  useEffect(() => {
+    document.body.style.backgroundColor = isDark ? '#090B12' : '#ECEFF6';
+  }, [isDark]);
 
   const [isFlipped, setIsFlipped] = useState<boolean>(false);
   const [qrMode, setQrMode] = useState<QrMode>('url');
@@ -314,7 +407,7 @@ export default function App() {
     return `https://${CONTACT.website}`;
   }, [qrMode, vcardPayload]);
 
-  // Modern startup-mix bilingual copy (zero hype, zero trailing periods)
+  // Modern startup-mix bilingual copy
   const t = useMemo(
     () =>
       isAr
@@ -323,10 +416,11 @@ export default function App() {
             title: 'CEO',
             companySub: 'مؤسس نسرونكس · Nisronix',
             slogan: 'نصمم أنظمة ذكاء اصطناعي وأتمتة تشتغل مع فريقك كل يوم',
-            flipBtn: 'QR',
+            flipBtn: 'QR Pass',
             backBtn: 'رجوع',
             saveContact: 'حفظ الرقم',
             whatsapp: 'واتساب',
+            share: 'مشاركة',
             address: 'مركز علي الدين، 6 أكتوبر، الجيزة',
             modulesHeader: 'بنبني إيه في نسرونكس',
             outcomeLabel: 'النتيجة:',
@@ -341,16 +435,19 @@ export default function App() {
             phone1Label: 'موبايل 1',
             phone2Label: 'موبايل 2',
             websiteLabel: 'الموقع',
+            pillModules: '5 وحدات ذكية',
+            pillAgents: 'تشغيل 24/7',
           }
         : {
             name: 'Eng. Mohamed Shaban',
             title: 'CEO',
             companySub: 'Founder at Nisronix',
             slogan: 'We design AI systems and automations your team actually uses',
-            flipBtn: 'QR',
+            flipBtn: 'QR Pass',
             backBtn: 'Back',
             saveContact: 'Save contact',
             whatsapp: 'WhatsApp',
+            share: 'Share',
             address: 'Ali El-Din Center, 6th of October, Giza',
             modulesHeader: 'What we build',
             outcomeLabel: 'Result:',
@@ -365,6 +462,8 @@ export default function App() {
             phone1Label: 'Mobile 1',
             phone2Label: 'Mobile 2',
             websiteLabel: 'Website',
+            pillModules: '5 AI Modules',
+            pillAgents: '24/7 Agents',
           },
     [isAr]
   );
@@ -411,7 +510,7 @@ export default function App() {
 
   const handleShare = async () => {
     const shareData = {
-      title: `${t.name} | CEO - Nisronix`,
+      title: `${t.name} | CEO — Nisronix`,
       text: `${t.name} | ${t.companySub}`,
       url: window.location.href,
     };
@@ -445,118 +544,198 @@ export default function App() {
     CONTACT.mapsQuery
   )}`;
 
+  const subtileClass = isDark
+    ? 'mirror-subtile-dark surface-specular-dark'
+    : 'mirror-subtile-light surface-specular';
+
+  const cardSurfaceClass = isDark ? 'mirror-glass-dark' : 'mirror-glass';
+
   return (
     <div
       dir={isAr ? 'rtl' : 'ltr'}
-      className={`min-h-screen w-full bg-[#0B0D11] text-[#F3F5F8] py-6 px-4 flex flex-col items-center justify-start sm:justify-center overflow-x-hidden ${
-        isAr ? 'font-ar' : 'font-sans'
+      className={`relative min-h-screen w-full py-4 sm:py-8 px-3 sm:px-4 pb-8 flex flex-col items-center justify-start overflow-x-clip transition-colors duration-500 ${
+        isDark ? 'text-white' : 'text-[#0F172A]'
       }`}
     >
+      {/* ANIMATED SPATIAL AMBIENT BACKDROP WITH REFRACTING SHAPES */}
+      <SpatialAmbientBackdrop isDark={isDark} />
+
       {/* TOAST FEEDBACK */}
-      {toast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-[#171B24] border border-white/15 text-[#F3F5F8] px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap flex items-center gap-2 shadow-lg"
-        >
-          <Check className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" strokeWidth={1.75} />
-          <span>{toast}</span>
-        </div>
-      )}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            initial={{ opacity: 0, y: -12, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.96 }}
+            role="status"
+            aria-live="polite"
+            className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap flex items-center gap-2 shadow-xl ${
+              isDark ? 'nx-glass-chrome-dark text-white' : 'nx-glass-chrome-light text-[#0F172A]'
+            }`}
+          >
+            <Check className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#60A5FA]' : 'text-[#1D5EEB]'}`} />
+            <span>{toast}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ===================================================================
-          3D EXECUTIVE BUSINESS CARD
+          1. FLOATING SPATIAL TOP CHROME
       =================================================================== */}
-      <main className="w-full max-w-[428px] mx-auto perspective-stage">
+      <header className="relative z-20 w-full max-w-[448px] mx-auto mb-3.5">
+        <div
+          className={`h-[56px] px-3.5 rounded-2xl flex items-center justify-between gap-2 ${
+            isDark ? 'nx-glass-chrome-dark' : 'nx-glass-chrome-light'
+          }`}
+        >
+          <NisronixBrandBadge isAr={isAr} isDark={isDark} />
+
+          <div className="flex items-center gap-1.5">
+            {/* Theme Toggle (Mirror Light / Obsidian Dark) */}
+            <button
+              type="button"
+              onClick={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+              className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
+                isDark
+                  ? 'bg-white/10 hover:bg-white/15 text-amber-300 border border-white/15'
+                  : 'bg-white/80 hover:bg-white text-slate-700 border border-slate-200/90 shadow-2xs'
+              }`}
+              aria-label={isDark ? 'Switch to Light Mirror Glass' : 'Switch to Obsidian Glass'}
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4 text-[#1D5EEB]" />}
+            </button>
+
+            {/* Language Switch */}
+            <button
+              type="button"
+              onClick={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
+              className={`h-9 px-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                isDark
+                  ? 'bg-white/10 hover:bg-white/15 text-white border border-white/15'
+                  : 'bg-white/80 hover:bg-white text-[#0F172A] border border-slate-200/90 shadow-2xs'
+              }`}
+            >
+              {isAr ? 'EN' : 'عربي'}
+            </button>
+
+            {/* 3D Flip QR Pass Button */}
+            <button
+              type="button"
+              onClick={() => handleFlipToggle(!isFlipped)}
+              className="nx-btn-primary h-9 px-3 text-xs font-bold"
+            >
+              {isFlipped ? (
+                <>
+                  <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                  <span>{t.backBtn}</span>
+                </>
+              ) : (
+                <>
+                  <QrCode className="w-3.5 h-3.5 shrink-0" />
+                  <span>{t.flipBtn}</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* ===================================================================
+          2. 3D OPTICAL MIRROR-GLASS BUSINESS CARD STAGE
+      =================================================================== */}
+      <main className="relative z-10 w-full max-w-[448px] mx-auto perspective-stage">
         <div className={`flip-card-inner relative w-full ${isFlipped ? 'is-flipped' : ''}`}>
           {/* ===============================================================
               FRONT FACE
           =============================================================== */}
           <article
             aria-hidden={isFlipped}
-            className={`card-face w-full nx-card rounded-[20px] overflow-hidden transition-opacity duration-300 ${
+            className={`card-face w-full space-y-3.5 transition-opacity duration-300 ${
               isFlipped
                 ? 'opacity-0 pointer-events-none h-0 overflow-hidden'
                 : 'opacity-100 pointer-events-auto'
             }`}
           >
             {/* -------------------------------------------------------------
-                1. HEADER & FOUNDER IDENTITY
+                MODULE A: MIRROR-GLASS EXECUTIVE HERO CARD
             ------------------------------------------------------------- */}
-            <div className="p-5 border-b border-white/[0.08]">
-              {/* Top Bar */}
-              <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/[0.06]">
-                <NisronixBrandMark isAr={isAr} />
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
-                    className="nx-btn-quiet h-9 px-3 rounded-[10px] text-xs font-medium text-[#A1AAB8] hover:text-[#F3F5F8] transition-colors cursor-pointer"
-                  >
-                    {isAr ? 'EN' : 'عربي'}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleFlipToggle(true)}
-                    className="nx-btn-quiet h-9 px-3 rounded-[10px] text-xs font-medium text-[#F3F5F8] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-                  >
-                    <QrCode className="w-4 h-4 text-[#A1AAB8] shrink-0" strokeWidth={1.65} />
-                    <span>{t.flipBtn}</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Identity */}
-              <div className="mt-4 flex items-center gap-4">
-                <div className="w-[76px] h-[76px] rounded-[14px] overflow-hidden bg-[#171B24] border border-white/12 shrink-0">
-                  {!avatarError ? (
-                    <img
-                      src={ASSETS.avatar}
-                      alt={t.name}
-                      referrerPolicy="no-referrer"
-                      onError={() => setAvatarError(true)}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center font-display text-base font-semibold text-[#F3F5F8]">
-                      MS
-                    </div>
-                  )}
+            <section className={`${cardSurfaceClass} rounded-[22px] p-5 overflow-hidden`}>
+              <div className="flex items-center gap-4">
+                {/* Portrait with Specular Cobalt Frame */}
+                <div className="relative w-20 h-20 rounded-2xl p-[2px] bg-gradient-to-br from-[#1D5EEB] via-[#38BDF8] to-white/70 shrink-0 shadow-lg">
+                  <div className="w-full h-full rounded-[14px] overflow-hidden bg-slate-900">
+                    {!avatarError ? (
+                      <img
+                        src={ASSETS.avatar}
+                        alt={t.name}
+                        referrerPolicy="no-referrer"
+                        onError={() => setAvatarError(true)}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-lg font-bold text-white">
+                        MS
+                      </div>
+                    )}
+                  </div>
                 </div>
 
+                {/* Founder Identity */}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h1 className="text-[18px] font-semibold text-[#F3F5F8] leading-snug">
+                    <h1
+                      className={`text-xl font-extrabold tracking-tight leading-snug ${
+                        isDark ? 'text-white' : 'text-[#0F172A]'
+                      }`}
+                    >
                       {t.name}
                     </h1>
                     <span
                       dir="ltr"
-                      className="font-mono-tabular text-[11px] font-medium text-[#60A5FA] px-2 py-0.5 rounded-[6px] bg-[#1D5EEB]/15 border border-[#1D5EEB]/30"
+                      className={isDark ? 'metric-capsule-dark' : 'metric-capsule'}
                     >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#1D5EEB]" />
                       {t.title}
                     </span>
                   </div>
-                  <p className="text-xs font-medium text-[#A1AAB8] mt-1">{t.companySub}</p>
-                  <p className="text-[12.5px] font-normal text-[#D4DAE4] mt-1.5 leading-relaxed">
+                  <p
+                    className={`text-xs font-bold mt-1 ${
+                      isDark ? 'text-[#60A5FA]' : 'text-[#1D5EEB]'
+                    }`}
+                  >
+                    {t.companySub}
+                  </p>
+                  <p
+                    className={`text-xs font-medium mt-1.5 leading-relaxed ${
+                      isDark ? 'text-slate-300' : 'text-[#334155]'
+                    }`}
+                  >
                     {t.slogan}
                   </p>
                 </div>
               </div>
-            </div>
 
-            {/* -------------------------------------------------------------
-                2. PRIMARY ACTIONS
-            ------------------------------------------------------------- */}
-            <div className="px-5 py-4 border-b border-white/[0.08]">
-              <div className="grid grid-cols-12 gap-2">
+              {/* Metric Capsules Strip */}
+              <div className="mt-4 pt-3.5 border-t border-slate-400/20 flex flex-wrap items-center gap-2">
+                <span className={isDark ? 'metric-capsule-dark' : 'metric-capsule'}>
+                  {t.pillModules}
+                </span>
+                <span className={isDark ? 'metric-capsule-dark' : 'metric-capsule'}>
+                  {t.pillAgents}
+                </span>
+                <span dir="ltr" className={isDark ? 'metric-capsule-dark' : 'metric-capsule'}>
+                  {CONTACT.website}
+                </span>
+              </div>
+
+              {/* Primary Action Row */}
+              <div className="mt-4 grid grid-cols-12 gap-2">
                 <button
                   type="button"
                   onClick={handleSaveVcf}
-                  className="nx-btn-primary col-span-6 h-11 px-3 rounded-[10px] active:scale-[0.98] text-white font-medium text-[13px] flex items-center justify-center gap-2 transition-[background-color,transform] cursor-pointer whitespace-nowrap"
+                  className="nx-btn-primary col-span-6 h-11 px-3 text-[13px] whitespace-nowrap"
                 >
-                  <UserPlus className="w-4 h-4 shrink-0" strokeWidth={1.65} />
+                  <UserPlus className="w-4 h-4 shrink-0" />
                   <span>{t.saveContact}</span>
                 </button>
 
@@ -564,100 +743,149 @@ export default function App() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="nx-btn-quiet col-span-4 h-11 px-3 rounded-[10px] active:scale-[0.98] text-[#F3F5F8] font-medium text-[13px] flex items-center justify-center gap-2 transition-[background-color,border-color,transform] whitespace-nowrap"
+                  className={`${subtileClass} col-span-4 h-11 px-3 rounded-xl font-bold text-[13px] flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                    isDark ? 'text-white' : 'text-[#0F172A]'
+                  }`}
                 >
-                  <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#22C55E]" />
+                  <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#16A34A]" />
                   <span>{t.whatsapp}</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="nx-btn-quiet col-span-2 h-11 rounded-[10px] active:scale-[0.98] text-[#A1AAB8] hover:text-[#F3F5F8] flex items-center justify-center transition-[background-color,border-color,color,transform] cursor-pointer"
-                  aria-label="Share"
+                  className={`${subtileClass} col-span-2 h-11 rounded-xl flex items-center justify-center cursor-pointer ${
+                    isDark ? 'text-slate-200' : 'text-[#334155]'
+                  }`}
+                  aria-label={t.share}
                 >
-                  <Share2 className="w-4 h-4" strokeWidth={1.65} />
+                  <Share2 className="w-4 h-4" />
                 </button>
               </div>
-            </div>
+            </section>
 
             {/* -------------------------------------------------------------
-                3. CONTACT CHANNELS (2 PHONES + DIRECT & COMPANY)
+                MODULE B: MIRROR-GLASS CONTACT MATRIX (2 PHONES + CHANNELS)
             ------------------------------------------------------------- */}
-            <div className="p-5 space-y-2">
+            <section className={`${cardSurfaceClass} rounded-[22px] p-4 space-y-2`}>
               {/* Direct Email */}
-              <div className="nx-row h-11 rounded-[10px] px-3 flex items-center justify-between gap-2 transition-colors">
+              <div className={`${subtileClass} h-11 rounded-xl px-3 flex items-center justify-between gap-2`}>
                 <a
                   href={`mailto:${CONTACT.personalEmail}`}
                   className="flex items-center gap-2.5 min-w-0 flex-1"
                 >
-                  <Mail className="w-4 h-4 text-[#6C7585] shrink-0" strokeWidth={1.65} />
-                  <span dir="ltr" className="text-[13px] font-medium font-mono-tabular text-[#F3F5F8] truncate">
+                  <div
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                      isDark ? 'bg-[#1D5EEB]/20 text-[#60A5FA]' : 'bg-[#EFF4FF] text-[#1D5EEB]'
+                    }`}
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                  </div>
+                  <span
+                    dir="ltr"
+                    className={`text-[13px] font-bold font-mono-tabular truncate ${
+                      isDark ? 'text-white' : 'text-[#0F172A]'
+                    }`}
+                  >
                     {CONTACT.personalEmail}
                   </span>
                 </a>
                 <button
                   type="button"
                   onClick={() => handleCopy(CONTACT.personalEmail, 'direct-email')}
-                  className="w-7 h-7 rounded-[6px] text-[#6C7585] hover:text-[#F3F5F8] hover:bg-white/[0.06] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
+                    isDark
+                      ? 'text-slate-400 hover:text-white hover:bg-white/10'
+                      : 'text-slate-500 hover:text-[#1D5EEB] hover:bg-slate-100'
+                  }`}
                   aria-label="Copy Email"
                 >
                   {copiedId === 'direct-email' ? (
-                    <Check className="w-3.5 h-3.5 text-[#60A5FA]" strokeWidth={1.75} />
+                    <Check className="w-3.5 h-3.5 text-[#1D5EEB]" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5" strokeWidth={1.65} />
+                    <Copy className="w-3.5 h-3.5" />
                   )}
                 </button>
               </div>
 
-              {/* Two Direct Mobile Numbers */}
+              {/* Dual Mobile Numbers */}
               <div className="grid grid-cols-2 gap-2">
                 {/* 01121891913 */}
-                <div className="nx-row h-11 rounded-[10px] px-3 flex items-center justify-between gap-1.5 transition-colors">
+                <div className={`${subtileClass} h-11 rounded-xl px-2.5 flex items-center justify-between gap-1`}>
                   <a
                     href={`tel:+20${CONTACT.primaryPhone.replace(/^0/, '')}`}
                     className="flex items-center gap-2 min-w-0 flex-1"
                   >
-                    <Phone className="w-4 h-4 text-[#6C7585] shrink-0" strokeWidth={1.65} />
-                    <span dir="ltr" className="text-[12.5px] font-medium font-mono-tabular text-[#F3F5F8] truncate">
+                    <div
+                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                        isDark ? 'bg-[#1D5EEB]/20 text-[#60A5FA]' : 'bg-[#EFF4FF] text-[#1D5EEB]'
+                      }`}
+                    >
+                      <Phone className="w-3.5 h-3.5" />
+                    </div>
+                    <span
+                      dir="ltr"
+                      className={`text-xs font-bold font-mono-tabular truncate ${
+                        isDark ? 'text-white' : 'text-[#0F172A]'
+                      }`}
+                    >
                       {CONTACT.primaryPhone}
                     </span>
                   </a>
                   <button
                     type="button"
                     onClick={() => handleCopy(CONTACT.primaryPhone, 'phone-1')}
-                    className="w-7 h-7 rounded-[6px] text-[#6C7585] hover:text-[#F3F5F8] hover:bg-white/[0.06] flex items-center justify-center transition-colors cursor-pointer shrink-0"
-                    aria-label="Copy Primary Phone"
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
+                      isDark
+                        ? 'text-slate-400 hover:text-white hover:bg-white/10'
+                        : 'text-slate-500 hover:text-[#1D5EEB] hover:bg-slate-100'
+                    }`}
+                    aria-label="Copy Phone 1"
                   >
                     {copiedId === 'phone-1' ? (
-                      <Check className="w-3.5 h-3.5 text-[#60A5FA]" strokeWidth={1.75} />
+                      <Check className="w-3.5 h-3.5 text-[#1D5EEB]" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5" strokeWidth={1.65} />
+                      <Copy className="w-3 h-3" />
                     )}
                   </button>
                 </div>
 
                 {/* 01100097686 */}
-                <div className="nx-row h-11 rounded-[10px] px-3 flex items-center justify-between gap-1.5 transition-colors">
+                <div className={`${subtileClass} h-11 rounded-xl px-2.5 flex items-center justify-between gap-1`}>
                   <a
                     href={`tel:+20${CONTACT.secondaryPhone.replace(/^0/, '')}`}
                     className="flex items-center gap-2 min-w-0 flex-1"
                   >
-                    <Phone className="w-4 h-4 text-[#6C7585] shrink-0" strokeWidth={1.65} />
-                    <span dir="ltr" className="text-[12.5px] font-medium font-mono-tabular text-[#F3F5F8] truncate">
+                    <div
+                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                        isDark ? 'bg-[#1D5EEB]/20 text-[#60A5FA]' : 'bg-[#EFF4FF] text-[#1D5EEB]'
+                      }`}
+                    >
+                      <Phone className="w-3.5 h-3.5" />
+                    </div>
+                    <span
+                      dir="ltr"
+                      className={`text-xs font-bold font-mono-tabular truncate ${
+                        isDark ? 'text-white' : 'text-[#0F172A]'
+                      }`}
+                    >
                       {CONTACT.secondaryPhone}
                     </span>
                   </a>
                   <button
                     type="button"
                     onClick={() => handleCopy(CONTACT.secondaryPhone, 'phone-2')}
-                    className="w-7 h-7 rounded-[6px] text-[#6C7585] hover:text-[#F3F5F8] hover:bg-white/[0.06] flex items-center justify-center transition-colors cursor-pointer shrink-0"
-                    aria-label="Copy Secondary Phone"
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
+                      isDark
+                        ? 'text-slate-400 hover:text-white hover:bg-white/10'
+                        : 'text-slate-500 hover:text-[#1D5EEB] hover:bg-slate-100'
+                    }`}
+                    aria-label="Copy Phone 2"
                   >
                     {copiedId === 'phone-2' ? (
-                      <Check className="w-3.5 h-3.5 text-[#60A5FA]" strokeWidth={1.75} />
+                      <Check className="w-3.5 h-3.5 text-[#1D5EEB]" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5" strokeWidth={1.65} />
+                      <Copy className="w-3 h-3" />
                     )}
                   </button>
                 </div>
@@ -669,89 +897,147 @@ export default function App() {
                   href={CONTACT.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="nx-row h-11 rounded-[10px] px-3 flex items-center justify-between gap-1.5 transition-colors"
+                  className={`${subtileClass} h-11 rounded-xl px-2.5 flex items-center justify-between gap-1`}
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <Linkedin className="w-4 h-4 text-[#6C7585] shrink-0" strokeWidth={1.65} />
-                    <span dir="ltr" className="text-[12.5px] font-medium text-[#F3F5F8] truncate">
+                    <div
+                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                        isDark ? 'bg-[#0A66C2]/25 text-[#60A5FA]' : 'bg-[#EFF6FF] text-[#0A66C2]'
+                      }`}
+                    >
+                      <Linkedin className="w-3.5 h-3.5" />
+                    </div>
+                    <span
+                      dir="ltr"
+                      className={`text-xs font-bold truncate ${
+                        isDark ? 'text-white' : 'text-[#0F172A]'
+                      }`}
+                    >
                       in/{CONTACT.linkedinHandle}
                     </span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#6C7585] shrink-0" strokeWidth={1.65} />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1D5EEB] shrink-0" />
                 </a>
 
                 <a
                   href={`https://${CONTACT.website}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="nx-row h-11 rounded-[10px] px-3 flex items-center justify-between gap-1.5 transition-colors"
+                  className={`${subtileClass} h-11 rounded-xl px-2.5 flex items-center justify-between gap-1`}
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <Globe className="w-4 h-4 text-[#6C7585] shrink-0" strokeWidth={1.65} />
-                    <span dir="ltr" className="text-[12.5px] font-medium font-mono-tabular text-[#F3F5F8] truncate">
+                    <div
+                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                        isDark ? 'bg-[#1D5EEB]/20 text-[#60A5FA]' : 'bg-[#EFF4FF] text-[#1D5EEB]'
+                      }`}
+                    >
+                      <Globe className="w-3.5 h-3.5" />
+                    </div>
+                    <span
+                      dir="ltr"
+                      className={`text-xs font-bold font-mono-tabular truncate ${
+                        isDark ? 'text-white' : 'text-[#0F172A]'
+                      }`}
+                    >
                       {CONTACT.website}
                     </span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#6C7585] shrink-0" strokeWidth={1.65} />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1D5EEB] shrink-0" />
                 </a>
               </div>
 
-              {/* Company Email */}
-              <div className="nx-row h-11 rounded-[10px] px-3 flex items-center justify-between gap-2 transition-colors">
+              {/* Company Info Email */}
+              <div className={`${subtileClass} h-11 rounded-xl px-3 flex items-center justify-between gap-2`}>
                 <a
                   href={`mailto:${CONTACT.companyEmail}`}
                   className="flex items-center gap-2.5 min-w-0 flex-1"
                 >
-                  <Building2 className="w-4 h-4 text-[#6C7585] shrink-0" strokeWidth={1.65} />
-                  <span dir="ltr" className="text-[13px] font-medium font-mono-tabular text-[#A1AAB8] truncate">
+                  <div
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                      isDark ? 'bg-[#1D5EEB]/20 text-[#60A5FA]' : 'bg-[#EFF4FF] text-[#1D5EEB]'
+                    }`}
+                  >
+                    <Building2 className="w-3.5 h-3.5" />
+                  </div>
+                  <span
+                    dir="ltr"
+                    className={`text-[13px] font-semibold font-mono-tabular truncate ${
+                      isDark ? 'text-slate-200' : 'text-[#334155]'
+                    }`}
+                  >
                     {CONTACT.companyEmail}
                   </span>
                 </a>
                 <button
                   type="button"
                   onClick={() => handleCopy(CONTACT.companyEmail, 'company-email')}
-                  className="w-7 h-7 rounded-[6px] text-[#6C7585] hover:text-[#F3F5F8] hover:bg-white/[0.06] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
+                    isDark
+                      ? 'text-slate-400 hover:text-white hover:bg-white/10'
+                      : 'text-slate-500 hover:text-[#1D5EEB] hover:bg-slate-100'
+                  }`}
                   aria-label="Copy Company Email"
                 >
                   {copiedId === 'company-email' ? (
-                    <Check className="w-3.5 h-3.5 text-[#60A5FA]" strokeWidth={1.75} />
+                    <Check className="w-3.5 h-3.5 text-[#1D5EEB]" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5" strokeWidth={1.65} />
+                    <Copy className="w-3.5 h-3.5" />
                   )}
                 </button>
               </div>
 
-              {/* Clean Shortened HQ Location */}
+              {/* Shortened HQ Location */}
               <a
                 href={googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="nx-row h-11 rounded-[10px] px-3 flex items-center justify-between gap-2 transition-colors"
+                className={`${subtileClass} h-11 rounded-xl px-3 flex items-center justify-between gap-2`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <MapPin className="w-4 h-4 text-[#6C7585] shrink-0" strokeWidth={1.65} />
-                  <span className="text-[12.5px] font-normal text-[#A1AAB8] truncate">
+                  <div
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                      isDark ? 'bg-[#1D5EEB]/20 text-[#60A5FA]' : 'bg-[#EFF4FF] text-[#1D5EEB]'
+                    }`}
+                  >
+                    <MapPin className="w-3.5 h-3.5" />
+                  </div>
+                  <span
+                    className={`text-xs font-semibold truncate ${
+                      isDark ? 'text-slate-200' : 'text-[#334155]'
+                    }`}
+                  >
                     {t.address}
                   </span>
                 </div>
-                <ExternalLink className="w-3.5 h-3.5 text-[#6C7585] shrink-0" strokeWidth={1.65} />
+                <ExternalLink
+                  className={`w-3.5 h-3.5 shrink-0 ${
+                    isDark ? 'text-slate-400' : 'text-slate-500'
+                  }`}
+                />
               </a>
-            </div>
+            </section>
 
             {/* -------------------------------------------------------------
-                4. THE 5 MODULES (ONE BRIGHT EDITORIAL MOMENT)
+                MODULE C: SPATIAL MIRROR 5 MODULES STUDIO (M-01 — M-05)
             ------------------------------------------------------------- */}
-            <div className="p-5 border-t border-white/[0.08] bg-[#0E1117]">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-medium text-[#A1AAB8]">
+            <section className={`${cardSurfaceClass} rounded-[22px] p-4`}>
+              <div className="flex items-center justify-between mb-3 px-0.5">
+                <h2
+                  className={`text-xs font-extrabold ${
+                    isDark ? 'text-slate-200' : 'text-[#0F172A]'
+                  }`}
+                >
                   {t.modulesHeader}
-                </span>
-                <span dir="ltr" className="text-[11px] font-mono-tabular text-[#6C7585]">
+                </h2>
+                <span
+                  dir="ltr"
+                  className={isDark ? 'metric-capsule-dark' : 'metric-capsule'}
+                >
                   M-01 / M-05
                 </span>
               </div>
 
-              {/* 5 Module Tabs */}
+              {/* Spring-Animated Module Selector Tabs */}
               <div className="grid grid-cols-5 gap-1.5" role="tablist">
                 {MODULES.map((mod) => {
                   const active = selectedModuleId === mod.id;
@@ -765,17 +1051,27 @@ export default function App() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setSelectedModuleId(mod.id)}
-                      className={`h-[56px] py-1.5 px-1 rounded-[10px] flex flex-col items-center justify-center gap-1.5 transition-colors cursor-pointer border ${
+                      className={`relative h-[56px] py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-1.5 transition-colors cursor-pointer overflow-hidden ${
                         active
-                          ? 'bg-[#1D5EEB] border-[#3B82F6] text-white'
-                          : 'bg-[#171B24] border-white/[0.08] text-[#A1AAB8] hover:text-[#F3F5F8] hover:border-white/[0.15]'
+                          ? 'text-white'
+                          : isDark
+                            ? 'mirror-subtile-dark text-slate-300 hover:text-white'
+                            : 'mirror-subtile-light text-[#334155] hover:text-[#0F172A]'
                       }`}
                     >
+                      {active && (
+                        <motion.span
+                          layoutId="activeModulePill"
+                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 bg-gradient-to-br from-[#1D5EEB] to-[#1649BA] rounded-xl shadow-md"
+                        />
+                      )}
                       <ModIcon
-                        className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#6C7585]'}`}
-                        strokeWidth={1.65}
+                        className={`relative z-10 w-4 h-4 shrink-0 ${
+                          active ? 'text-white' : isDark ? 'text-[#60A5FA]' : 'text-[#1D5EEB]'
+                        }`}
                       />
-                      <span className="text-[11px] font-medium truncate max-w-full px-0.5">
+                      <span className="relative z-10 text-[10.5px] font-bold truncate max-w-full px-0.5">
                         {label}
                       </span>
                     </button>
@@ -783,193 +1079,350 @@ export default function App() {
                 })}
               </div>
 
-              {/* Bright Editorial Showcase Card */}
-              <div className="mt-3 rounded-[14px] border border-white/[0.08] overflow-hidden bg-[#12151C]">
-                <div className="relative h-40 w-full bg-white flex items-center justify-center p-3">
-                  <img
-                    key={selectedModule.image}
-                    src={selectedModule.image}
-                    alt={moduleCopy.title}
-                    referrerPolicy="no-referrer"
-                    className="max-h-full max-w-full object-contain transition-opacity duration-200"
-                  />
-                  <span
-                    dir="ltr"
-                    className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-[#0F172A] text-[#F3F5F8] text-[11px] font-mono-tabular font-medium"
-                  >
-                    <span>{selectedModule.code}</span>
-                    <span className="text-[#6C7585]">/</span>
-                    <span className="text-[#93C5FD]">{selectedModule.tag}</span>
-                  </span>
-                </div>
-
-                <div className="p-4">
-                  <div className="flex items-center gap-2">
-                    <SelectedIcon className="w-4 h-4 text-[#60A5FA] shrink-0" strokeWidth={1.65} />
-                    <h3 className="text-[14px] font-semibold text-[#F3F5F8] leading-snug">
-                      {moduleCopy.title}
-                    </h3>
+              {/* Animated Module Visual Showcase */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={selectedModule.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  className={`mt-3 rounded-2xl overflow-hidden border ${
+                    isDark
+                      ? 'bg-[#0F1422]/85 border-white/15'
+                      : 'bg-white/90 border-white shadow-sm'
+                  }`}
+                >
+                  {/* Crisp Editorial Vector Stage */}
+                  <div className="relative h-40 w-full bg-white flex items-center justify-center p-3 border-b border-slate-200/80">
+                    <img
+                      src={selectedModule.image}
+                      alt={moduleCopy.title}
+                      referrerPolicy="no-referrer"
+                      className="max-h-full max-w-full object-contain"
+                    />
+                    <span
+                      dir="ltr"
+                      className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0F172A] text-white text-[10.5px] font-mono-tabular font-semibold shadow-sm"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
+                      <span>{selectedModule.code}</span>
+                      <span className="text-slate-400">/</span>
+                      <span className="text-[#93C5FD]">{selectedModule.tag}</span>
+                    </span>
                   </div>
 
-                  <p className="text-[12.5px] font-normal text-[#A1AAB8] mt-1.5 leading-relaxed">
-                    {moduleCopy.summary}
-                  </p>
-
-                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                    {moduleCopy.deliverables.map((item, i) => (
-                      <span
-                        key={i}
-                        className="inline-flex items-center gap-1.5 px-2 py-1 rounded-[6px] bg-[#171B24] border border-white/[0.07] text-[#D4DAE4] text-[11px] font-normal"
+                  {/* Module Details */}
+                  <div className="p-4">
+                    <div className="flex items-center gap-2">
+                      <div
+                        className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${
+                          isDark ? 'bg-[#1D5EEB]/20 text-[#60A5FA]' : 'bg-[#EFF4FF] text-[#1D5EEB]'
+                        }`}
                       >
-                        <Check className="w-3 h-3 text-[#60A5FA] shrink-0" strokeWidth={1.75} />
-                        <span>{item}</span>
+                        <SelectedIcon className="w-3.5 h-3.5" />
+                      </div>
+                      <h3
+                        className={`text-[14px] font-extrabold leading-snug ${
+                          isDark ? 'text-white' : 'text-[#0F172A]'
+                        }`}
+                      >
+                        {moduleCopy.title}
+                      </h3>
+                    </div>
+
+                    <p
+                      className={`text-xs font-medium mt-1.5 leading-relaxed ${
+                        isDark ? 'text-slate-300' : 'text-[#475569]'
+                      }`}
+                    >
+                      {moduleCopy.summary}
+                    </p>
+
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                      {moduleCopy.deliverables.map((item, i) => (
+                        <span
+                          key={i}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
+                            isDark
+                              ? 'bg-white/[0.06] border border-white/10 text-slate-200'
+                              : 'bg-[#F8FAFC] border border-slate-200 text-[#1E293B]'
+                          }`}
+                        >
+                          <Check className="w-3 h-3 text-[#1D5EEB] shrink-0" />
+                          <span>{item}</span>
+                        </span>
+                      ))}
+                    </div>
+
+                    <div
+                      className={`mt-3 pt-2.5 border-t flex items-center gap-1.5 text-xs ${
+                        isDark ? 'border-white/10' : 'border-slate-200/80'
+                      }`}
+                    >
+                      <span
+                        className={`font-bold ${
+                          isDark ? 'text-[#60A5FA]' : 'text-[#1D5EEB]'
+                        }`}
+                      >
+                        {t.outcomeLabel}
                       </span>
-                    ))}
+                      <span
+                        className={`font-semibold ${
+                          isDark ? 'text-slate-200' : 'text-[#0F172A]'
+                        }`}
+                      >
+                        {moduleCopy.outcome}
+                      </span>
+                    </div>
                   </div>
+                </motion.div>
+              </AnimatePresence>
 
-                  <div className="mt-3 pt-2.5 border-t border-white/[0.07] flex items-center gap-1.5 text-[12px]">
-                    <span className="font-medium text-[#60A5FA]">{t.outcomeLabel}</span>
-                    <span className="font-normal text-[#D4DAE4]">{moduleCopy.outcome}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Quiet Footer */}
-              <div className="mt-4 text-center text-[11px] font-normal text-[#6C7585]">
+              <div
+                className={`mt-3.5 text-center text-[11px] font-semibold ${
+                  isDark ? 'text-slate-400' : 'text-slate-500'
+                }`}
+              >
                 {t.footerGroup}
               </div>
-            </div>
+            </section>
           </article>
 
           {/* ===============================================================
-              BACK FACE (QR PASS)
+              BACK FACE (MIRROR-GLASS QR PASS)
           =============================================================== */}
           <article
             aria-hidden={!isFlipped}
-            className={`card-face card-face-back w-full nx-card rounded-[20px] overflow-hidden transition-opacity duration-300 ${
+            className={`card-face card-face-back w-full ${cardSurfaceClass} rounded-[22px] p-5 text-center transition-opacity duration-300 ${
               isFlipped
                 ? 'opacity-100 pointer-events-auto'
                 : 'opacity-0 pointer-events-none h-0 overflow-hidden'
             }`}
           >
-            <div className="p-5 text-center">
-              {/* Top Bar */}
-              <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.06]">
-                <NisronixBrandMark isAr={isAr} />
+            {/* QR Mode Switcher */}
+            <div
+              className={`inline-flex items-center gap-1 p-1 rounded-xl mb-5 ${
+                isDark ? 'mirror-subtile-dark' : 'mirror-subtile-light'
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => setQrMode('url')}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                  qrMode === 'url'
+                    ? 'bg-[#1D5EEB] text-white shadow-xs'
+                    : isDark
+                      ? 'text-slate-300 hover:text-white'
+                      : 'text-[#334155] hover:text-[#0F172A]'
+                }`}
+              >
+                <Globe className="w-3.5 h-3.5" />
+                <span>{t.qrModeUrl}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setQrMode('vcard')}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                  qrMode === 'vcard'
+                    ? 'bg-[#1D5EEB] text-white shadow-xs'
+                    : isDark
+                      ? 'text-slate-300 hover:text-white'
+                      : 'text-[#334155] hover:text-[#0F172A]'
+                }`}
+              >
+                <UserCheck className="w-3.5 h-3.5" />
+                <span>{t.qrModeVcard}</span>
+              </button>
+            </div>
 
-                <button
-                  type="button"
-                  onClick={() => handleFlipToggle(false)}
-                  className="nx-btn-quiet h-9 px-3 rounded-[10px] text-[#F3F5F8] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5 text-[#A1AAB8]" strokeWidth={1.65} />
-                  <span>{t.backBtn}</span>
-                </button>
-              </div>
-
-              {/* QR Mode Switcher */}
-              <div className="inline-flex items-center gap-1 p-1 rounded-[10px] bg-[#171B24] border border-white/[0.08] mb-5">
-                <button
-                  type="button"
-                  onClick={() => setQrMode('url')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] text-xs font-medium transition-colors cursor-pointer ${
-                    qrMode === 'url'
-                      ? 'bg-[#1D5EEB] text-white'
-                      : 'text-[#A1AAB8] hover:text-[#F3F5F8]'
+            {/* Scannable QR Code */}
+            <div className="flex flex-col items-center">
+              <ScannableBrandedQrCode
+                value={qrValue}
+                logoUrl={ASSETS.logoDark}
+                size={208}
+                isDark={isDark}
+              />
+              <div className="mt-4 flex items-center justify-center gap-2">
+                <h2
+                  className={`text-lg font-extrabold ${
+                    isDark ? 'text-white' : 'text-[#0F172A]'
                   }`}
                 >
-                  <Globe className="w-3.5 h-3.5" strokeWidth={1.65} />
-                  <span>{t.qrModeUrl}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setQrMode('vcard')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] text-xs font-medium transition-colors cursor-pointer ${
-                    qrMode === 'vcard'
-                      ? 'bg-[#1D5EEB] text-white'
-                      : 'text-[#A1AAB8] hover:text-[#F3F5F8]'
+                  {t.name}
+                </h2>
+                <span
+                  dir="ltr"
+                  className={isDark ? 'metric-capsule-dark' : 'metric-capsule'}
+                >
+                  {t.title}
+                </span>
+              </div>
+              <p
+                className={`text-xs font-bold mt-1 ${
+                  isDark ? 'text-[#60A5FA]' : 'text-[#1D5EEB]'
+                }`}
+              >
+                {t.companySub}
+              </p>
+              <div
+                className={`inline-flex items-center gap-1.5 text-xs mt-1.5 ${
+                  isDark ? 'text-slate-400' : 'text-slate-500'
+                }`}
+              >
+                <Scan className="w-3.5 h-3.5" />
+                <span>{t.qrHint}</span>
+              </div>
+            </div>
+
+            {/* Mirror Credentials Recap */}
+            <div className={`${subtileClass} mt-5 rounded-2xl px-4 py-2 text-xs`}>
+              <div
+                className={`flex items-center justify-between py-2 border-b ${
+                  isDark ? 'border-white/10' : 'border-slate-200/80'
+                }`}
+              >
+                <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>
+                  {t.emailLabel}
+                </span>
+                <span
+                  dir="ltr"
+                  className={`font-mono-tabular font-bold ${
+                    isDark ? 'text-white' : 'text-[#0F172A]'
                   }`}
                 >
-                  <UserCheck className="w-3.5 h-3.5" strokeWidth={1.65} />
-                  <span>{t.qrModeVcard}</span>
-                </button>
+                  {CONTACT.personalEmail}
+                </span>
               </div>
-
-              {/* Scannable QR Code */}
-              <div className="flex flex-col items-center">
-                <ScannableBrandedQrCode
-                  value={qrValue}
-                  logoUrl={ASSETS.logoDark}
-                  size={208}
-                />
-                <div className="mt-4 flex items-center justify-center gap-2">
-                  <h2 className="text-[17px] font-semibold text-[#F3F5F8]">{t.name}</h2>
-                  <span
-                    dir="ltr"
-                    className="font-mono-tabular text-[11px] font-medium text-[#60A5FA] px-2 py-0.5 rounded-[6px] bg-[#1D5EEB]/15 border border-[#1D5EEB]/30"
-                  >
-                    {t.title}
-                  </span>
-                </div>
-                <p className="text-xs font-normal text-[#A1AAB8] mt-1">{t.companySub}</p>
-                <div className="inline-flex items-center gap-1.5 text-xs text-[#6C7585] mt-1.5">
-                  <Scan className="w-3.5 h-3.5" strokeWidth={1.65} />
-                  <span>{t.qrHint}</span>
-                </div>
-              </div>
-
-              {/* Credentials Recap (Both Phones) */}
-              <div className="mt-5 rounded-[12px] bg-[#171B24] border border-white/[0.08] px-4 py-2 text-xs">
-                <div className="flex items-center justify-between py-2 border-b border-white/[0.06]">
-                  <span className="text-[#6C7585]">{t.emailLabel}</span>
-                  <span dir="ltr" className="font-mono-tabular font-medium text-[#F3F5F8]">
-                    {CONTACT.personalEmail}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between py-2 border-b border-white/[0.06]">
-                  <span className="text-[#6C7585]">{t.phone1Label}</span>
-                  <span dir="ltr" className="font-mono-tabular font-medium text-[#F3F5F8]">
-                    {CONTACT.primaryPhone}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between py-2 border-b border-white/[0.06]">
-                  <span className="text-[#6C7585]">{t.phone2Label}</span>
-                  <span dir="ltr" className="font-mono-tabular font-medium text-[#F3F5F8]">
-                    {CONTACT.secondaryPhone}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between py-2">
-                  <span className="text-[#6C7585]">{t.websiteLabel}</span>
-                  <span dir="ltr" className="font-mono-tabular font-medium text-[#60A5FA]">
-                    {CONTACT.website}
-                  </span>
-                </div>
-              </div>
-
-              {/* Actions */}
-              <div className="mt-4 grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={handleSaveVcf}
-                  className="nx-btn-primary h-11 px-4 rounded-[10px] text-white font-medium text-[13px] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              <div
+                className={`flex items-center justify-between py-2 border-b ${
+                  isDark ? 'border-white/10' : 'border-slate-200/80'
+                }`}
+              >
+                <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>
+                  {t.phone1Label}
+                </span>
+                <span
+                  dir="ltr"
+                  className={`font-mono-tabular font-bold ${
+                    isDark ? 'text-white' : 'text-[#0F172A]'
+                  }`}
                 >
-                  <UserPlus className="w-4 h-4" strokeWidth={1.65} />
-                  <span>{t.saveContact}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleCopy(window.location.href, 'back-copy')}
-                  className="nx-btn-quiet h-11 px-4 rounded-[10px] text-[#F3F5F8] font-medium text-[13px] flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                >
-                  <Copy className="w-4 h-4 text-[#A1AAB8]" strokeWidth={1.65} />
-                  <span>{t.copyLink}</span>
-                </button>
+                  {CONTACT.primaryPhone}
+                </span>
               </div>
+              <div
+                className={`flex items-center justify-between py-2 border-b ${
+                  isDark ? 'border-white/10' : 'border-slate-200/80'
+                }`}
+              >
+                <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>
+                  {t.phone2Label}
+                </span>
+                <span
+                  dir="ltr"
+                  className={`font-mono-tabular font-bold ${
+                    isDark ? 'text-white' : 'text-[#0F172A]'
+                  }`}
+                >
+                  {CONTACT.secondaryPhone}
+                </span>
+              </div>
+              <div className="flex items-center justify-between py-2">
+                <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>
+                  {t.websiteLabel}
+                </span>
+                <span
+                  dir="ltr"
+                  className={`font-mono-tabular font-bold ${
+                    isDark ? 'text-[#60A5FA]' : 'text-[#1D5EEB]'
+                  }`}
+                >
+                  {CONTACT.website}
+                </span>
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="mt-4 grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={handleSaveVcf}
+                className="nx-btn-primary h-11 px-4 text-[13px]"
+              >
+                <UserPlus className="w-4 h-4" />
+                <span>{t.saveContact}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleCopy(window.location.href, 'back-copy')}
+                className={`${subtileClass} h-11 px-4 rounded-xl font-bold text-[13px] flex items-center justify-center gap-2 cursor-pointer ${
+                  isDark ? 'text-white' : 'text-[#0F172A]'
+                }`}
+              >
+                <Copy className="w-4 h-4" />
+                <span>{t.copyLink}</span>
+              </button>
             </div>
           </article>
         </div>
       </main>
+
+      {/* ===================================================================
+          3. FLOATING SPATIAL BOTTOM DOCK
+      =================================================================== */}
+      <nav
+        aria-label="Quick actions"
+        className="sticky bottom-4 z-30 mt-5 w-full max-w-[390px] mx-auto"
+      >
+        <div
+          className={`px-2.5 py-2 rounded-2xl flex items-center justify-between gap-2 ${
+            isDark ? 'nx-glass-dock-dark' : 'nx-glass-dock-light'
+          }`}
+        >
+          <button
+            type="button"
+            onClick={handleSaveVcf}
+            className="nx-btn-primary flex-1 h-10 px-3 text-xs font-bold rounded-xl"
+          >
+            <UserPlus className="w-3.5 h-3.5 shrink-0" />
+            <span>{t.saveContact}</span>
+          </button>
+
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`h-10 px-3.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors ${
+              isDark
+                ? 'bg-white/10 hover:bg-white/15 text-white border border-white/15'
+                : 'bg-white/90 hover:bg-white text-[#0F172A] border border-slate-200'
+            }`}
+          >
+            <WhatsAppIcon className="w-3.5 h-3.5 text-[#16A34A]" />
+            <span>{t.whatsapp}</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => handleFlipToggle(!isFlipped)}
+            className={`h-10 px-3.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+              isDark
+                ? 'bg-white/10 hover:bg-white/15 text-[#60A5FA] border border-white/15'
+                : 'bg-[#EFF4FF] hover:bg-[#DBEAFE] text-[#1D5EEB] border border-[#BFDBFE]'
+            }`}
+          >
+            {isFlipped ? (
+              <RotateCcw className="w-3.5 h-3.5" />
+            ) : (
+              <QrCode className="w-3.5 h-3.5" />
+            )}
+            <span>{isFlipped ? t.backBtn : 'QR'}</span>
+          </button>
+        </div>
+      </nav>
     </div>
   );
 }
