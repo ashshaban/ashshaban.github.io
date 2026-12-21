@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ليه أنظمة البحث الذكي (RAG) بتفشل مع المستندات العربية، وإزاي بنحل المشكلة؟ | م. محمد شعبان</title>
+    <meta name="description" content="السبب الحقيقي وراء فشل أغلب أنظمة الذكاء الاصطناعي في قراءة العقود واللوائح العربية، مع معمارية الحل العملي خطوة بخطوة." />
+    <meta name="author" content="المهندس محمد شعبان إبراهيم العتماني | Eng. Mohamed Shaban Ibrahim El-Atmani" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="https://moshaban.me/articles/why-rag-fails-on-arabic-documents/" />
+    <link rel="alternate" hreflang="ar" href="https://moshaban.me/articles/why-rag-fails-on-arabic-documents/" />
+    <link rel="alternate" hreflang="en" href="https://moshaban.me/articles/why-rag-fails-on-arabic-documents/" />
+    <link rel="alternate" hreflang="x-default" href="https://moshaban.me/articles/why-rag-fails-on-arabic-documents/" />
+    <link rel="alternate" type="application/rss+xml" title="مقالات م. محمد شعبان العتماني" href="/rss.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:site_name" content="م. محمد شعبان إبراهيم العتماني | moshaban.me" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://moshaban.me/articles/why-rag-fails-on-arabic-documents/" />
+    <meta property="og:title" content="ليه أنظمة البحث الذكي (RAG) بتفشل مع المستندات العربية، وإزاي بنحل المشكلة؟ | م. محمد شعبان" />
+    <meta property="og:description" content="السبب الحقيقي وراء فشل أغلب أنظمة الذكاء الاصطناعي في قراءة العقود واللوائح العربية، مع معمارية الحل العملي خطوة بخطوة." />
+    <meta property="og:image" content="https://moshaban.me/assets/articles/cover-opensource-docs.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@mshabanai" />
+    <meta name="twitter:title" content="ليه أنظمة البحث الذكي (RAG) بتفشل مع المستندات العربية، وإزاي بنحل المشكلة؟ | م. محمد شعبان" />
+    <meta name="twitter:description" content="السبب الحقيقي وراء فشل أغلب أنظمة الذكاء الاصطناعي في قراءة العقود واللوائح العربية، مع معمارية الحل العملي خطوة بخطوة." />
+    <meta name="twitter:image" content="https://moshaban.me/assets/articles/cover-opensource-docs.jpg" />
+    <meta property="article:published_time" content="2026-12-21T08:00:00Z" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://moshaban.me/#person","name":"المهندس محمد شعبان إبراهيم العتماني","alternateName":["Eng. Mohamed Shaban Ibrahim El-Atmani","Mohamed Shaban El-Atmani","محمد شعبان العتماني"],"url":"https://moshaban.me/","image":"https://moshaban.me/assets/gallery/ms_01.jpg","jobTitle":"Mechatronics & Applied AI Engineer, Founder of Nisronix Systems","description":"مهندس ميكاترونكس وحلول ذكاء اصطناعي تطبيقي، مؤسس شركة نسرونكس للبرمجيات والأنظمة الذكية، ومؤسس مبادرة تكنو إيجيبت، وعضو لجنة بنقابة المهندسين بالجيزة.","email":"mailto:m.shaban@nisronix.com","address":{"@type":"PostalAddress","addressLocality":"6th of October City","addressRegion":"Giza","addressCountry":"EG"},"nationality":"Egyptian","alumniOf":{"@type":"EducationalOrganization","name":"B.Sc. in Mechatronics Engineering"},"worksFor":{"@id":"https://moshaban.me/#nisronix"},"founder":[{"@id":"https://moshaban.me/#nisronix"},{"@id":"https://moshaban.me/#techno-egypt"}],"memberOf":{"@type":"Organization","name":"Giza Syndicate of Engineers"},"knowsAbout":["Enterprise AI","Forward Deployed Engineering","Mechatronics Engineering","Offline-First AI Infrastructure","Arabic Natural Language Processing","Digital Transformation","ERP Automation","Data Sovereignty"],"sameAs":["https://nisronix.com","https://github.com/m0shaban","https://github.com/nisronix","https://www.linkedin.com/in/msalatmani","https://youtube.com/@msalatmani","https://pypi.org/user/msalatmani/","https://www.npmjs.com/~moshaban","https://x.com/mshabanai","https://facebook.com/msalatmani","https://www.facebook.com/technoegypt0/"]},{"@type":"WebSite","@id":"https://moshaban.me/#website","url":"https://moshaban.me/","name":"المهندس محمد شعبان إبراهيم العتماني | moshaban.me","alternateName":"Eng. Mohamed Shaban Ibrahim El-Atmani Official Site","inLanguage":["ar","en"],"publisher":{"@id":"https://moshaban.me/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://moshaban.me/"},{"@type":"ListItem","position":2,"name":"المقالات","item":"https://moshaban.me/articles/"},{"@type":"ListItem","position":3,"name":"ليه أنظمة البحث الذكي (RAG) بتفشل مع المستندات العربية، وإزاي بنحل المشكلة؟","item":"https://moshaban.me/articles/why-rag-fails-on-arabic-documents/"}]},{"@type":"BlogPosting","@id":"https://moshaban.me/articles/why-rag-fails-on-arabic-documents/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://moshaban.me/articles/why-rag-fails-on-arabic-documents/"},"headline":"ليه أنظمة البحث الذكي (RAG) بتفشل مع المستندات العربية، وإزاي بنحل المشكلة؟","alternativeHeadline":"Why RAG Systems Fail on Arabic Documents and How to Fix Them","description":"السبب الحقيقي وراء فشل أغلب أنظمة الذكاء الاصطناعي في قراءة العقود واللوائح العربية، مع معمارية الحل العملي خطوة بخطوة.","image":"https://moshaban.me/assets/articles/cover-opensource-docs.jpg","datePublished":"2026-12-21T08:00:00Z","dateModified":"2026-12-21T08:00:00Z","author":{"@id":"https://moshaban.me/#person"},"publisher":{"@id":"https://moshaban.me/#person"},"articleSection":"enterprise-ai","wordCount":535,"inLanguage":["ar","en"],"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".page-lede","article h2","article p"]}}]}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('msalatmani_theme');
+          if (savedTheme === 'light' || savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+          }
+          var savedLang = localStorage.getItem('msalatmani_locale');
+          if (savedLang === 'ar' || savedLang === 'en') {
+            document.documentElement.setAttribute('lang', savedLang);
+            document.documentElement.setAttribute('dir', savedLang === 'ar' ? 'rtl' : 'ltr');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-hf8Cb2Tk.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DfoXoV_q.css">
+  </head>
+  <body>
+    <div id="root"><div class="shell">
+  <header class="header"><div class="header__inner">
+    <a href="/" class="identity-mark"><span class="identity-mark__name">م. محمد شعبان العتماني</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/">الرئيسية</a>
+      <a href="/biography/">السيرة والمسيرة</a>
+      <a href="/vision/">الرؤية والملفات</a>
+      <a href="/initiatives/">المبادرات والأعمال</a>
+      <a href="/media/">المركز الإعلامي</a>
+      <a href="/articles/">المقالات</a>
+      <a href="/press/">المكتب الإعلامي</a>
+    </nav>
+  </div></header>
+  <main class="main">
+<article class="prose">
+  <p><a href="/articles/">العودة إلى جميع المقالات</a> · 2026-12-21</p>
+  <h1>ليه أنظمة البحث الذكي (RAG) بتفشل مع المستندات العربية، وإزاي بنحل المشكلة؟</h1>
+  <p>السبب الحقيقي وراء فشل أغلب أنظمة الذكاء الاصطناعي في قراءة العقود واللوائح العربية، مع معمارية الحل العملي خطوة بخطوة.</p>
+  <p>كتير من الشركات في مصر والخليج بتجرب تبني نظام بحث ذكي (RAG) على عقودها ولوائحها العربية، وبعد أسابيع من الشغل بتتفاجئ إن النظام بيجاوب غلط أو بيخترع أرقام مش موجودة في الملفات.</p>
+<p>الخطأ الشائع إن الناس بتلوم نموذج الذكاء الاصطناعي نفسه، مع إن 80% من المشكلة بيحصل قبل ما النص يوصل للنموذج أصلاً: في مرحلة استخراج النص العربي وتقطيعه وفهرسته.</p>
+<figure><figcaption>معالجة ملفات PDF العربية وفك تشفير رموز /afii قبل البحث الهجين</figcaption></figure>
+<h2>فين بالظبط بيحصل الكسر مع المستندات العربية؟</h2>
+<ul>
+<li>ملفات PDF العربية القديمة أو المصدّرة من برامج محاسبة بتستخدم خطوط بدون جدول ToUnicode، فبتطلع الحروف رموزاً مكسورة مثل `/afii` أو كلمات مقلوبة من اليسار لليمين.</li>
+<li>النماذج التضمين (Embeddings) المعتمدة على الإنجليزية بتضعف أمام الجذور العربية والتشكيل وتعدد صيغ الكلمة الواحدة (زي «الفاتورة» و«فواتير» و«الفواتير»).</li>
+<li>التقطيع العشوائي حسب عدد الأحرف بيفصل رقم المادة القانونية أو الجدول المالي عن شرطه الأساسي، فبيوصل للنموذج نص ناقص السياق.</li>
+</ul>
+<h2>مقارنة بين النهج الافتراضي والنهج الهندسي الصحيح</h2>
+<table><thead><tr><th>المرحلة</th><th>النهج الافتراضي الشائع</th><th>النهج الهندسي للمستندات العربية</th></tr></thead><tbody><tr><td>استخراج النص</td><td>قارئ PDF عام بدون معالجة BiDi</td><td>فك رموز /afii وتطبيع الهمزات وإعادة ترتيب RTL</td></tr><tr><td>التقطيع (Chunking)</td><td>تقطيع عشوائي كل 500 حرف</td><td>تقطيع هيكلي يحترم البنود والجداول والعناوين</td></tr><tr><td>الاسترجاع</td><td>بحث متجهات فقط (Vector-only)</td><td>بحث هجين (BM25 + Vectors + Reranking)</td></tr><tr><td>التحقق</td><td>توليد مباشر بدون مرجع</td><td>إسناد إلزامي برقم الصفحة والبند قبل الإجابة</td></tr></tbody></table>
+<blockquote>جودة الإجابة في أنظمة المؤسسات لا تبدأ باختيار أكبر نموذج لغوي، بل بنظافة كل سطر عربي يدخل الفهرس.</blockquote>
+<h2>الخلاصة العملية</h2>
+<p>قبل ما تصرف ميزانية كبيرة على تغيير النموذج اللغوي، افتح النص الخام اللي بيستخرجه نظامك من 10 ملفات عربية حقيقية. لو النص الخام مقلوب أو ناقص جداول، فالحل يبدأ من طبقة الاستخراج والبحث الهجين أولاً.</p>
+  <hr />
+  <section lang="en" dir="ltr">
+    <h2>Why RAG Systems Fail on Arabic Documents and How to Fix Them</h2>
+    <p>The real engineering reasons behind poor Arabic RAG accuracy in enterprise contracts and archives, and the deterministic pipeline that fixes them.</p>
+    <p>Many enterprises across Egypt and the GCC deploy Retrieval-Augmented Generation (RAG) over Arabic contracts, regulations, and internal archives, only to discover hallucinated numbers and missed clauses in production.</p>
+<p>Teams usually blame the LLM, yet roughly 80% of Arabic RAG failures happen before the prompt ever reaches the model: during extraction, chunking, and retrieval.</p>
+<figure><figcaption>معالجة ملفات PDF العربية وفك تشفير رموز /afii قبل البحث الهجين</figcaption></figure>
+<h2>Where Arabic Document Pipelines Actually Break</h2>
+<ul>
+<li>Legacy Arabic PDFs and ERP exports often omit ToUnicode CMaps, producing reversed text or raw `/afii` glyph names instead of readable Arabic.</li>
+<li>English-centric embeddings struggle with Arabic root morphology, diacritics, and orthographic variants (Alef/Teh Marbuta normalization).</li>
+<li>Naive fixed-character chunking splits legal articles and financial tables away from their governing conditions.</li>
+</ul>
+<h2>Default Pipeline vs. Arabic-First Engineering</h2>
+<table><thead><tr><th>Stage</th><th>Default Generic RAG</th><th>Arabic-First Enterprise Pipeline</th></tr></thead><tbody><tr><td>Text Extraction</td><td>Generic PDF parser without BiDi repair</td><td>ISO/IEC 10036 /afii decoding, normalization, logical RTL</td></tr><tr><td>Chunking</td><td>Fixed 500-character splits</td><td>Structure-aware chunks preserving clauses and tables</td></tr><tr><td>Retrieval</td><td>Vector similarity only</td><td>Hybrid search (Arabic BM25 + dense vectors + reranker)</td></tr><tr><td>Grounding</td><td>Free-form generation</td><td>Mandatory page and clause citation checks</td></tr></tbody></table>
+<blockquote>Enterprise RAG accuracy does not start with a larger model; it starts with clean, verified Arabic text entering your index.</blockquote>
+<h2>Practical Takeaway</h2>
+<p>Before upgrading to a heavier model, inspect the raw extracted text from ten real company PDFs. If tables are shattered or words are reversed, fix the extraction and hybrid retrieval layer first.</p>
+  </section>
+</article></main>
+  <footer class="footer"><div class="footer__inner">
+    <span>الموقع الرسمي للمهندس محمد شعبان إبراهيم العتماني · moshaban.me</span>
+    <div class="footer__links">
+      <a href="https://nisronix.com">nisronix.com</a>
+      <a href="https://www.linkedin.com/in/msalatmani">LinkedIn</a>
+      <a href="https://github.com/m0shaban">GitHub</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/llms.txt">llms.txt</a>
+    </div>
+  </div></footer>
+</div></div>
+  </body>
+</html>
