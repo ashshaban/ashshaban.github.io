@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ليه الشركات الكبرى والبنوك بتتجه للذكاء الاصطناعي الأوفلاين؟ | م. محمد شعبان</title>
-    <meta name="description" content="الفرق العملي بين استخدام أدوات الذكاء الاصطناعي السحابية العامة وبين تشغيل منظومة خاصة داخل خوادم المؤسسة بدون تسريب أي بيانات." />
+    <meta name="description" content="تشريح هندسي وعملي للفرق بين السحابة العامة والذكاء الاصطناعي المعزول أوفلاين: معمارية vLLM و Ollama، وحسابات VRAM و KV Cache، ومنع تسريب البيانات." />
     <meta name="author" content="المهندس محمد شعبان إبراهيم العتماني | Eng. Mohamed Shaban Ibrahim El-Atmani" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="google-site-verification" content="ZvTgrKaU9ai2TmesaFMqW2f8Pgw3ZkoWAKgIksv183M" />
@@ -20,15 +20,15 @@
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://moshaban.me/articles/sovereign-offline-ai-for-enterprises/" />
     <meta property="og:title" content="ليه الشركات الكبرى والبنوك بتتجه للذكاء الاصطناعي الأوفلاين؟ | م. محمد شعبان" />
-    <meta property="og:description" content="الفرق العملي بين استخدام أدوات الذكاء الاصطناعي السحابية العامة وبين تشغيل منظومة خاصة داخل خوادم المؤسسة بدون تسريب أي بيانات." />
+    <meta property="og:description" content="تشريح هندسي وعملي للفرق بين السحابة العامة والذكاء الاصطناعي المعزول أوفلاين: معمارية vLLM و Ollama، وحسابات VRAM و KV Cache، ومنع تسريب البيانات." />
     <meta property="og:image" content="https://moshaban.me/assets/articles/cover-sovereign-ai.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@mshabanai" />
     <meta name="twitter:title" content="ليه الشركات الكبرى والبنوك بتتجه للذكاء الاصطناعي الأوفلاين؟ | م. محمد شعبان" />
-    <meta name="twitter:description" content="الفرق العملي بين استخدام أدوات الذكاء الاصطناعي السحابية العامة وبين تشغيل منظومة خاصة داخل خوادم المؤسسة بدون تسريب أي بيانات." />
+    <meta name="twitter:description" content="تشريح هندسي وعملي للفرق بين السحابة العامة والذكاء الاصطناعي المعزول أوفلاين: معمارية vLLM و Ollama، وحسابات VRAM و KV Cache، ومنع تسريب البيانات." />
     <meta name="twitter:image" content="https://moshaban.me/assets/articles/cover-sovereign-ai.jpg" />
     <meta property="article:published_time" content="2026-12-20T08:00:00Z" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://moshaban.me/#person","name":"المهندس محمد شعبان إبراهيم العتماني","alternateName":["Eng. Mohamed Shaban Ibrahim El-Atmani","Mohamed Shaban El-Atmani","محمد شعبان العتماني"],"url":"https://moshaban.me/","image":"https://moshaban.me/assets/gallery/ms_01.jpg","jobTitle":"Mechatronics & Applied AI Engineer, Founder of Nisronix Systems","description":"مهندس ميكاترونكس وحلول ذكاء اصطناعي تطبيقي، مؤسس شركة نسرونكس للبرمجيات والأنظمة الذكية، ومؤسس مبادرة تكنو إيجيبت، وعضو لجنة بنقابة المهندسين بالجيزة.","email":"mailto:m.shaban@nisronix.com","address":{"@type":"PostalAddress","addressLocality":"6th of October City","addressRegion":"Giza","addressCountry":"EG"},"nationality":"Egyptian","alumniOf":{"@type":"EducationalOrganization","name":"B.Sc. in Mechatronics Engineering"},"worksFor":{"@id":"https://moshaban.me/#nisronix"},"founder":[{"@id":"https://moshaban.me/#nisronix"},{"@id":"https://moshaban.me/#techno-egypt"}],"memberOf":{"@type":"Organization","name":"Giza Syndicate of Engineers"},"knowsAbout":["Enterprise AI","Forward Deployed Engineering","Mechatronics Engineering","Offline-First AI Infrastructure","Arabic Natural Language Processing","Digital Transformation","ERP Automation","Data Sovereignty"],"sameAs":["https://nisronix.com","https://github.com/m0shaban","https://github.com/nisronix","https://www.linkedin.com/in/msalatmani","https://youtube.com/@msalatmani","https://pypi.org/user/msalatmani/","https://www.npmjs.com/~moshaban","https://x.com/mshabanai","https://facebook.com/msalatmani","https://www.facebook.com/technoegypt0/"]},{"@type":"WebSite","@id":"https://moshaban.me/#website","url":"https://moshaban.me/","name":"المهندس محمد شعبان إبراهيم العتماني | moshaban.me","alternateName":"Eng. Mohamed Shaban Ibrahim El-Atmani Official Site","inLanguage":["ar","en"],"publisher":{"@id":"https://moshaban.me/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://moshaban.me/"},{"@type":"ListItem","position":2,"name":"المقالات","item":"https://moshaban.me/articles/"},{"@type":"ListItem","position":3,"name":"ليه الشركات الكبرى والبنوك بتتجه للذكاء الاصطناعي الأوفلاين؟","item":"https://moshaban.me/articles/sovereign-offline-ai-for-enterprises/"}]},{"@type":"BlogPosting","@id":"https://moshaban.me/articles/sovereign-offline-ai-for-enterprises/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://moshaban.me/articles/sovereign-offline-ai-for-enterprises/"},"headline":"ليه الشركات الكبرى والبنوك بتتجه للذكاء الاصطناعي الأوفلاين؟","alternativeHeadline":"Why Enterprises and Regulated Sectors Are Moving to Offline AI","description":"الفرق العملي بين استخدام أدوات الذكاء الاصطناعي السحابية العامة وبين تشغيل منظومة خاصة داخل خوادم المؤسسة بدون تسريب أي بيانات.","image":"https://moshaban.me/assets/articles/cover-sovereign-ai.jpg","datePublished":"2026-12-20T08:00:00Z","dateModified":"2026-12-20T08:00:00Z","author":{"@id":"https://moshaban.me/#person"},"publisher":{"@id":"https://moshaban.me/#person"},"articleSection":"enterprise-ai","wordCount":339,"inLanguage":["ar","en"],"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".page-lede","article h2","article p"]}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://moshaban.me/#person","name":"المهندس محمد شعبان إبراهيم العتماني","alternateName":["Eng. Mohamed Shaban Ibrahim El-Atmani","Mohamed Shaban El-Atmani","محمد شعبان العتماني"],"url":"https://moshaban.me/","image":"https://moshaban.me/assets/gallery/ms_01.jpg","jobTitle":"Mechatronics & Applied AI Engineer, Founder of Nisronix Systems","description":"مهندس ميكاترونكس وحلول ذكاء اصطناعي تطبيقي، مؤسس شركة نسرونكس للبرمجيات والأنظمة الذكية، ومؤسس مبادرة تكنو إيجيبت، وعضو لجنة بنقابة المهندسين بالجيزة.","email":"mailto:m.shaban@nisronix.com","address":{"@type":"PostalAddress","addressLocality":"6th of October City","addressRegion":"Giza","addressCountry":"EG"},"nationality":"Egyptian","alumniOf":{"@type":"EducationalOrganization","name":"B.Sc. in Mechatronics Engineering"},"worksFor":{"@id":"https://moshaban.me/#nisronix"},"founder":[{"@id":"https://moshaban.me/#nisronix"},{"@id":"https://moshaban.me/#techno-egypt"}],"memberOf":{"@type":"Organization","name":"Giza Syndicate of Engineers"},"knowsAbout":["Enterprise AI","Forward Deployed Engineering","Mechatronics Engineering","Offline-First AI Infrastructure","Arabic Natural Language Processing","Digital Transformation","ERP Automation","Data Sovereignty"],"sameAs":["https://nisronix.com","https://github.com/m0shaban","https://github.com/nisronix","https://www.linkedin.com/in/msalatmani","https://youtube.com/@msalatmani","https://pypi.org/user/msalatmani/","https://www.npmjs.com/~moshaban","https://x.com/mshabanai","https://facebook.com/msalatmani","https://www.facebook.com/technoegypt0/"]},{"@type":"WebSite","@id":"https://moshaban.me/#website","url":"https://moshaban.me/","name":"المهندس محمد شعبان إبراهيم العتماني | moshaban.me","alternateName":"Eng. Mohamed Shaban Ibrahim El-Atmani Official Site","inLanguage":["ar","en"],"publisher":{"@id":"https://moshaban.me/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://moshaban.me/"},{"@type":"ListItem","position":2,"name":"المقالات","item":"https://moshaban.me/articles/"},{"@type":"ListItem","position":3,"name":"ليه الشركات الكبرى والبنوك بتتجه للذكاء الاصطناعي الأوفلاين؟","item":"https://moshaban.me/articles/sovereign-offline-ai-for-enterprises/"}]},{"@type":"BlogPosting","@id":"https://moshaban.me/articles/sovereign-offline-ai-for-enterprises/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://moshaban.me/articles/sovereign-offline-ai-for-enterprises/"},"headline":"ليه الشركات الكبرى والبنوك بتتجه للذكاء الاصطناعي الأوفلاين؟","alternativeHeadline":"Why Enterprises and Banks Are Moving to Offline-First Sovereign AI","description":"تشريح هندسي وعملي للفرق بين السحابة العامة والذكاء الاصطناعي المعزول أوفلاين: معمارية vLLM و Ollama، وحسابات VRAM و KV Cache، ومنع تسريب البيانات.","image":"https://moshaban.me/assets/articles/cover-sovereign-ai.jpg","datePublished":"2026-12-20T08:00:00Z","dateModified":"2026-12-20T08:00:00Z","author":{"@id":"https://moshaban.me/#person"},"publisher":{"@id":"https://moshaban.me/#person"},"articleSection":"enterprise-ai","wordCount":1012,"inLanguage":["ar","en"],"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".page-lede","article h2","article p"]}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -50,11 +50,11 @@
         } catch (e) {}
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-CdurGW8s.js"></script>
+    <script type="module" crossorigin src="/assets/index-D2fg9OGQ.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/icons-vendor-BN67fL5L.js">
     <link rel="modulepreload" crossorigin href="/assets/react-vendor-BuVjQU2f.js">
     <link rel="modulepreload" crossorigin href="/assets/motion-vendor-CXk8qaZI.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-ud4ojAhU.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-D9UQ8o__.css">
   </head>
   <body>
     <div id="root"><div class="shell">
@@ -74,37 +74,63 @@
 <article class="prose">
   <p><a href="/articles/">العودة إلى جميع المقالات</a> · 2026-12-20</p>
   <h1>ليه الشركات الكبرى والبنوك بتتجه للذكاء الاصطناعي الأوفلاين؟</h1>
-  <p>الفرق العملي بين استخدام أدوات الذكاء الاصطناعي السحابية العامة وبين تشغيل منظومة خاصة داخل خوادم المؤسسة بدون تسريب أي بيانات.</p>
-  <figure><figcaption>معمارية الذكاء الاصطناعي المؤسسي الأوفلاين (Zero Cloud Egress)</figcaption></figure>
-<h2>المشكلة اللي بتوقف أغلب المؤسسات</h2>
-<p>كتير من المديرين وأصحاب الشركات في مصر والخليج مقتنعين بقيمة الذكاء الاصطناعي، لكنهم بيقفوا عند خطوة التنفيذ بسبب سؤال واحد منطقي جداً: هل ينفع أرفع عقود الشركة، أو ملفات العملاء، أو السجلات المالية والموظفين على أداة سحابية عامة؟</p>
-<p>الإجابة في القطاعات المنظمة، زي البنوك والجهات الحكومية والشركات القانونية والمصانع الكبرى، هي غالباً لا.</p>
-<h2>إيه اللي تغيّر في 2026؟</h2>
-<p>قبل سنتين، تشغيل ذكاء اصطناعي قوي كان محتاج سحابة ضخمة وميزانيات خيالية. النهاردة الوضع اختلف تماماً:</p>
+  <p>تشريح هندسي وعملي للفرق بين السحابة العامة والذكاء الاصطناعي المعزول أوفلاين: معمارية vLLM و Ollama، وحسابات VRAM و KV Cache، ومنع تسريب البيانات.</p>
+  <p>أول سؤال بتسأله أي إدارة أمن معلومات أو مجلس إدارة في بنك أو شركة صناعية كبرى لما تعرض عليهم مشروع ذكاء اصطناعي مش «إيه أحدث موديل؟»، بل سؤال واحد حاسم: **«بيانات العملاء والعقود والفواتير هتروح فين بالظبط؟»**</p>
+<p>في المرحلة الأولى من موجة الذكاء الاصطناعي، شركات كتير سمحت للموظفين يرفعوا ملفات حساسة على حسابات سحابية عامة. لكن خلال 2025 و 2026 ومع تشديد قوانين حماية البيانات (PDPL) في مصر والسعودية والإمارات وارتفاع فواتير الـ APIs بالدولار، اتقلب الاتجاه بقوة نحو **الذكاء الاصطناعي السيادي المعزول (On-Premise / Air-Gapped AI)**.</p>
+<figure><figcaption>معمارية الذكاء الاصطناعي المؤسسي الأوفلاين (Zero Cloud Egress)</figcaption></figure>
+<h2>ليه السحابة العامة بتصطدم بحائط في القطاعات المنظمة؟</h2>
+<p>ثلاثة أسباب عملية بتخلي البنوك والجهات الحكومية ومكاتب المحاماة والمصانع ترفض خروج بياناتها للشبكة العامة:</p>
 <ul>
-<li>النماذج المفتوحة الحديثة بقت أخف وأسرع، وبتشتغل بكفاءة عالية على خوادم محلية داخل الشركة نفسها.</li>
-<li>أنظمة البحث الدلالي في المستندات العربية بقت تقدر تفهرس مئات الآلاف من الملفات محلياً بدون ما يخرج بايت واحد بره الشبكة الداخلية.</li>
-<li>جدران الحماية الحتمية للبيانات بقت تراجع كل مدخل ومخرج وتمنع تسريب الأرقام القومية أو الحسابات البنكية بشكل تلقائي.</li>
+<li>**الامتثال القانوني والرقابي:** بيانات البطاقات الشخصية، وكشوف الحسابات، وعقود المناقصات محكومة بقواعد إقامة بيانات صارمة لا تسمح بإرسالها عبر خوادم خارجية.</li>
+<li>**اقتصاديات التكلفة عند الحجم الحقيقي:** لما يكون عندك 150 موظفاً أو مئات الآلاف من المستندات، تكلفة التوكنز الشهرية والاشتراكات بتتحول لبند مفتوح يتضاعف كل ربع سنة، بينما الخادم المحلي بتكون تكلفته ثابتة ومحسوبة.</li>
+<li>**الاستقلالية التشغيلية:** لو انقطع الإنترنت أو تغيّرت سياسات مزود خارجي، أنظمة المؤسسة المحلية تظل تعمل بكامل طاقتها بدون توقف.</li>
 </ul>
-<h2>المكسب الحقيقي مش الأمان وبس</h2>
-<p>الشركة اللي بتبني منظومة ذكاء اصطناعي محلية بتكسب ثلاث حاجات في وقت واحد: خصوصية كاملة لبياناتها، تكلفة ثابتة ومعروفة بدل فواتير API مفتوحة بتزيد كل شهر، واستمرارية عمل حتى لو الإنترنت الخارجي فيه مشكلة.</p>
+<h2>كيف تعمل البنية المعزولة من الداخل؟ (مقتطف من الباب الثاني)</h2>
+<p>تشغيل ذكاء اصطناعي أوفلاين للمؤسسات مش مجرد تنصيب برنامج على جهاز عادي؛ هو منظومة طبقية محكمة تتكون من 4 مكونات متكاملة:</p>
+<h3>1. اختيار محرك الاستدلال الصح: Ollama أم vLLM؟</h3>
+<p>من أكثر الأخطاء شيوعاً استخدام أداة تطوير فردية لتشغيل 200 موظف متزامن. في الإنتاج الفعلي بنفرّق بوضوح بين المحركين:</p>
+<table><thead><tr><th>المعيار الهندسي</th><th>Ollama</th><th>vLLM / TensorRT-LLM</th></tr></thead><tbody><tr><td>الاستخدام المثالي</td><td>الأجهزة الفردية، الفروع الصغيرة، والتجارب</td><td>الخوادم المركزية وضغط المستخدمين المتزامن</td></tr><tr><td>إدارة الطلبات المتزامنة</td><td>طابور بسيط محدود التوازي</td><td>Continuous Batching + PagedAttention</td></tr><tr><td>استغلال ذاكرة الـ VRAM</td><td>جيد لعدد قليل من المستخدمين</td><td>عالٍ جداً ويمنع تشتت الذاكرة (Fragmentation)</td></tr><tr><td>التكامل الاحتياطي</td><td>ممتاز كـ Fallback محلي سريع</td><td>المحرك الأساسي لبيئات الإنتاج الكبرى</td></tr></tbody></table>
+<h3>2. فيزياء ذاكرة الـ VRAM وقاعدة سقف الـ 92%</h3>
+<p>الخطأ اللي بيوقع الخوادم المحلية فجأة (OOM Crash) إن المهندس يحسب حجم أوزان النموذج فقط وينسى **ذاكرة الـ KV Cache** اللي بتكبر مع كل مستخدم متزامن ومع طول المستند العربي المرسل في السياق. القاعدة الميدانية اللي بنطبقها في أنظمة `Nisronix` هي:</p>
+<ul>
+<li>تكميم متوازن (AWQ / INT4 / FP8) يحافظ على دقة العربية ويقلل استهلاك الذاكرة بأكثر من النصف.</li>
+<li>وضع «حاكم موارد» (System Governor) يمنع تجاوز استهلاك الـ VRAM نسبة **92%** عبر تنظيم الطابور و Chunked Prefill بدل انهيار الخادم.</li>
+</ul>
+<h3>3. طبقة الحماية الحتمية (ai-io-guard) قبل وبعد النموذج</h3>
+<p>حتى داخل الشبكة المعزولة، لا يُترك النموذج بلا قيود. قبل دخول أي استعلام يتم التحقق من صلاحية الموظف (RBAC) وفحص حقن الأوامر، وبعد التوليد يتم تنقيح البيانات الشخصية وإلزام النموذج بمخرجات منظمة (Constrained JSON Decoding) وتسجيل العملية في سجل تدقيق غير قابل للتعديل.</p>
+<blockquote>السيادة التقنية الحقيقية لا تعني التضحية بالذكاء أو السرعة؛ النماذج المفتوحة الحديثة المضبوطة محلياً بتقدم دقة ممتازة في العربية وبزمن استجابة أقل من ثانية وبتكلفة ثابتة.</blockquote>
+<h2>متى يكون الأوفلاين هو القرار الصح لشركتك؟</h2>
+<p>اختر البنية المحلية المعزولة فوراً إذا كانت مؤسستك تقع في أحد هذه المسارات: بنوك وشركات مالية، جهات حكومية ورقابية، مكاتب محاماة ومراجعة، مستشفيات، أو مجموعات صناعية وتجارية يتجاوز فريقها النشط 40–50 مستخدماً أو تعالج آلاف المستندات الحساسة شهرياً.</p>
   <hr />
   <section lang="en" dir="ltr">
-    <h2>Why Enterprises and Regulated Sectors Are Moving to Offline AI</h2>
-    <p>The practical difference between public cloud AI tools and running private, zero-egress AI platforms inside enterprise walls.</p>
-    <figure><figcaption>معمارية الذكاء الاصطناعي المؤسسي الأوفلاين (Zero Cloud Egress)</figcaption></figure>
-<h2>The Bottleneck Stopping Real Adoption</h2>
-<p>Most executives across Egypt and the GCC recognize the value of AI, yet hesitate at deployment for one sensible reason: can we safely upload client contracts, financial records, or internal archives to a public cloud API?</p>
-<p>In regulated sectors such as banking, government, legal practices, and major industry, the answer is usually no.</p>
-<h2>What Changed in 2026</h2>
-<p>Two years ago, capable AI required massive cloud infrastructure. Today the economics and engineering have shifted:</p>
+    <h2>Why Enterprises and Banks Are Moving to Offline-First Sovereign AI</h2>
+    <p>An engineering breakdown of air-gapped enterprise AI: vLLM vs. Ollama, VRAM and KV Cache budgeting, and zero-egress data protection.</p>
+    <p>The first question any CISO or executive board at a bank or industrial group asks about an AI proposal is never &quot;which model tops the leaderboard?&quot; It is always: **&quot;Where exactly do our customer records, contracts, and financial data go?&quot;**</p>
+<p>Early in the AI wave, teams tolerated staff pasting sensitive files into public cloud chats. Between stricter MENA data protection laws (PDPL across Egypt, Saudi Arabia, and the UAE) and unbounded USD token bills, enterprise architecture has shifted decisively toward **Offline-First Sovereign AI**.</p>
+<figure><figcaption>معمارية الذكاء الاصطناعي المؤسسي الأوفلاين (Zero Cloud Egress)</figcaption></figure>
+<h2>Why Public Cloud AI Hits a Wall in Regulated Sectors</h2>
+<p>Three operational realities push banks, public agencies, law firms, and factories toward air-gapped or on-premise inference:</p>
 <ul>
-<li>Compact modern open-weights models run smoothly on local enterprise servers.</li>
-<li>Arabic document search pipelines index hundreds of thousands of internal records locally with zero outbound network traffic.</li>
-<li>Deterministic data guardrails screen inputs and outputs automatically so national IDs and financial records never leak.</li>
+<li>**Regulatory compliance:** National IDs, account ledgers, and tender specifications are governed by strict data-residency mandates.</li>
+<li>**Predictable unit economics:** At 100+ active staff or massive daily document volumes, per-token cloud bills grow linearly without ceiling, whereas owned local GPUs deliver fixed amortized cost.</li>
+<li>**Operational continuity:** Local inference keeps working cleanly even during external connectivity outages or vendor policy changes.</li>
 </ul>
-<h2>More Than Just Privacy</h2>
-<p>Organizations running local-first AI gain three advantages together: full data sovereignty, predictable infrastructure cost instead of runaway monthly token bills, and uninterrupted operation even during internet outages.</p>
+<h2>Inside a Sovereign Offline Stack (Part II Excerpt)</h2>
+<p>Running production offline AI is not simply installing a model on a workstation. It is a disciplined four-layer stack:</p>
+<h3>1. Choosing the Right Inference Engine: Ollama vs. vLLM</h3>
+<p>A common deployment mistake is serving 150 concurrent staff through a single-user local runner. Production engineering separates the two roles cleanly:</p>
+<table><thead><tr><th>Engineering Factor</th><th>Ollama</th><th>vLLM / TensorRT-LLM</th></tr></thead><tbody><tr><td>Ideal Role</td><td>Workstations, small branches, rapid fallback</td><td>Central enterprise servers under concurrent load</td></tr><tr><td>Concurrency</td><td>Limited serial/small queue</td><td>Continuous Batching + PagedAttention</td></tr><tr><td>VRAM Efficiency</td><td>Good for light traffic</td><td>High utilization with minimal fragmentation</td></tr><tr><td>Production Pattern</td><td>Reliable local fallback node</td><td>Primary high-throughput serving engine</td></tr></tbody></table>
+<h3>2. VRAM Physics &amp; the 92% Governor Rule</h3>
+<p>Most local GPU server crashes (OOM) happen because teams size hardware only for model weights while ignoring **KV Cache growth** across concurrent sessions and long Arabic contexts. Our production blueprint enforces:</p>
+<ul>
+<li>Balanced quantization (FP8 / AWQ INT4) preserving Arabic quality while cutting memory footprint by over 50%.</li>
+<li>A deterministic **92% VRAM governor** with chunked prefill and bounded queuing so peak traffic queues smoothly instead of crashing the node.</li>
+</ul>
+<h3>3. Deterministic I/O Guardrails (`ai-io-guard`)</h3>
+<p>Even inside an air-gapped LAN, models never run unchecked. Every query passes RBAC scoping and prompt-injection screening on ingress, plus constrained JSON decoding, PII redaction, and immutable audit logging on egress.</p>
+<blockquote>Data sovereignty does not require sacrificing speed or quality; modern open-weights models deployed locally deliver sub-second Arabic responsiveness at fixed cost.</blockquote>
+<h2>When Offline AI Is the Right Call</h2>
+<p>Choose local sovereign infrastructure immediately if you operate in banking, government, legal/audit, healthcare, or an enterprise group with 50+ active users or high-sensitivity daily archives.</p>
   </section>
 </article></main>
   <footer class="footer"><div class="footer__inner">

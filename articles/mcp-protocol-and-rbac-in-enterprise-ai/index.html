@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>بروتوكول MCP وإدارة الصلاحيات (RBAC): إزاي نربط الذكاء الاصطناعي ببيانات الشركة بأمان؟ | م. محمد شعبان</title>
-    <meta name="description" content="ليه ربط الذكاء الاصطناعي بقواعد بيانات الشركة بدون طبقة صلاحيات واضحة يمثل ثغرة خطيرة، وإزاي بروتوكول MCP بينظّم العلاقة بحدود محكمة." />
+    <meta name="description" content="الدليل العملي لتأمين وكلاء الذكاء الاصطناعي في المؤسسات: عزل أدوات MCP، وفرض صلاحيات RBAC الحتمية، وسد ثغرة اختلاط الأوامر بالبيانات." />
     <meta name="author" content="المهندس محمد شعبان إبراهيم العتماني | Eng. Mohamed Shaban Ibrahim El-Atmani" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="google-site-verification" content="ZvTgrKaU9ai2TmesaFMqW2f8Pgw3ZkoWAKgIksv183M" />
@@ -20,15 +20,15 @@
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://moshaban.me/articles/mcp-protocol-and-rbac-in-enterprise-ai/" />
     <meta property="og:title" content="بروتوكول MCP وإدارة الصلاحيات (RBAC): إزاي نربط الذكاء الاصطناعي ببيانات الشركة بأمان؟ | م. محمد شعبان" />
-    <meta property="og:description" content="ليه ربط الذكاء الاصطناعي بقواعد بيانات الشركة بدون طبقة صلاحيات واضحة يمثل ثغرة خطيرة، وإزاي بروتوكول MCP بينظّم العلاقة بحدود محكمة." />
+    <meta property="og:description" content="الدليل العملي لتأمين وكلاء الذكاء الاصطناعي في المؤسسات: عزل أدوات MCP، وفرض صلاحيات RBAC الحتمية، وسد ثغرة اختلاط الأوامر بالبيانات." />
     <meta property="og:image" content="https://moshaban.me/assets/articles/cover-mcp-rbac.svg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@mshabanai" />
     <meta name="twitter:title" content="بروتوكول MCP وإدارة الصلاحيات (RBAC): إزاي نربط الذكاء الاصطناعي ببيانات الشركة بأمان؟ | م. محمد شعبان" />
-    <meta name="twitter:description" content="ليه ربط الذكاء الاصطناعي بقواعد بيانات الشركة بدون طبقة صلاحيات واضحة يمثل ثغرة خطيرة، وإزاي بروتوكول MCP بينظّم العلاقة بحدود محكمة." />
+    <meta name="twitter:description" content="الدليل العملي لتأمين وكلاء الذكاء الاصطناعي في المؤسسات: عزل أدوات MCP، وفرض صلاحيات RBAC الحتمية، وسد ثغرة اختلاط الأوامر بالبيانات." />
     <meta name="twitter:image" content="https://moshaban.me/assets/articles/cover-mcp-rbac.svg" />
     <meta property="article:published_time" content="2026-12-20T08:00:00Z" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://moshaban.me/#person","name":"المهندس محمد شعبان إبراهيم العتماني","alternateName":["Eng. Mohamed Shaban Ibrahim El-Atmani","Mohamed Shaban El-Atmani","محمد شعبان العتماني"],"url":"https://moshaban.me/","image":"https://moshaban.me/assets/gallery/ms_01.jpg","jobTitle":"Mechatronics & Applied AI Engineer, Founder of Nisronix Systems","description":"مهندس ميكاترونكس وحلول ذكاء اصطناعي تطبيقي، مؤسس شركة نسرونكس للبرمجيات والأنظمة الذكية، ومؤسس مبادرة تكنو إيجيبت، وعضو لجنة بنقابة المهندسين بالجيزة.","email":"mailto:m.shaban@nisronix.com","address":{"@type":"PostalAddress","addressLocality":"6th of October City","addressRegion":"Giza","addressCountry":"EG"},"nationality":"Egyptian","alumniOf":{"@type":"EducationalOrganization","name":"B.Sc. in Mechatronics Engineering"},"worksFor":{"@id":"https://moshaban.me/#nisronix"},"founder":[{"@id":"https://moshaban.me/#nisronix"},{"@id":"https://moshaban.me/#techno-egypt"}],"memberOf":{"@type":"Organization","name":"Giza Syndicate of Engineers"},"knowsAbout":["Enterprise AI","Forward Deployed Engineering","Mechatronics Engineering","Offline-First AI Infrastructure","Arabic Natural Language Processing","Digital Transformation","ERP Automation","Data Sovereignty"],"sameAs":["https://nisronix.com","https://github.com/m0shaban","https://github.com/nisronix","https://www.linkedin.com/in/msalatmani","https://youtube.com/@msalatmani","https://pypi.org/user/msalatmani/","https://www.npmjs.com/~moshaban","https://x.com/mshabanai","https://facebook.com/msalatmani","https://www.facebook.com/technoegypt0/"]},{"@type":"WebSite","@id":"https://moshaban.me/#website","url":"https://moshaban.me/","name":"المهندس محمد شعبان إبراهيم العتماني | moshaban.me","alternateName":"Eng. Mohamed Shaban Ibrahim El-Atmani Official Site","inLanguage":["ar","en"],"publisher":{"@id":"https://moshaban.me/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://moshaban.me/"},{"@type":"ListItem","position":2,"name":"المقالات","item":"https://moshaban.me/articles/"},{"@type":"ListItem","position":3,"name":"بروتوكول MCP وإدارة الصلاحيات (RBAC): إزاي نربط الذكاء الاصطناعي ببيانات الشركة بأمان؟","item":"https://moshaban.me/articles/mcp-protocol-and-rbac-in-enterprise-ai/"}]},{"@type":"BlogPosting","@id":"https://moshaban.me/articles/mcp-protocol-and-rbac-in-enterprise-ai/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://moshaban.me/articles/mcp-protocol-and-rbac-in-enterprise-ai/"},"headline":"بروتوكول MCP وإدارة الصلاحيات (RBAC): إزاي نربط الذكاء الاصطناعي ببيانات الشركة بأمان؟","alternativeHeadline":"MCP and Enterprise RBAC: Connecting AI to Company Data Without Risk","description":"ليه ربط الذكاء الاصطناعي بقواعد بيانات الشركة بدون طبقة صلاحيات واضحة يمثل ثغرة خطيرة، وإزاي بروتوكول MCP بينظّم العلاقة بحدود محكمة.","image":"https://moshaban.me/assets/articles/cover-mcp-rbac.svg","datePublished":"2026-12-20T08:00:00Z","dateModified":"2026-12-20T08:00:00Z","author":{"@id":"https://moshaban.me/#person"},"publisher":{"@id":"https://moshaban.me/#person"},"articleSection":"fde","wordCount":536,"inLanguage":["ar","en"],"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".page-lede","article h2","article p"]}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://moshaban.me/#person","name":"المهندس محمد شعبان إبراهيم العتماني","alternateName":["Eng. Mohamed Shaban Ibrahim El-Atmani","Mohamed Shaban El-Atmani","محمد شعبان العتماني"],"url":"https://moshaban.me/","image":"https://moshaban.me/assets/gallery/ms_01.jpg","jobTitle":"Mechatronics & Applied AI Engineer, Founder of Nisronix Systems","description":"مهندس ميكاترونكس وحلول ذكاء اصطناعي تطبيقي، مؤسس شركة نسرونكس للبرمجيات والأنظمة الذكية، ومؤسس مبادرة تكنو إيجيبت، وعضو لجنة بنقابة المهندسين بالجيزة.","email":"mailto:m.shaban@nisronix.com","address":{"@type":"PostalAddress","addressLocality":"6th of October City","addressRegion":"Giza","addressCountry":"EG"},"nationality":"Egyptian","alumniOf":{"@type":"EducationalOrganization","name":"B.Sc. in Mechatronics Engineering"},"worksFor":{"@id":"https://moshaban.me/#nisronix"},"founder":[{"@id":"https://moshaban.me/#nisronix"},{"@id":"https://moshaban.me/#techno-egypt"}],"memberOf":{"@type":"Organization","name":"Giza Syndicate of Engineers"},"knowsAbout":["Enterprise AI","Forward Deployed Engineering","Mechatronics Engineering","Offline-First AI Infrastructure","Arabic Natural Language Processing","Digital Transformation","ERP Automation","Data Sovereignty"],"sameAs":["https://nisronix.com","https://github.com/m0shaban","https://github.com/nisronix","https://www.linkedin.com/in/msalatmani","https://youtube.com/@msalatmani","https://pypi.org/user/msalatmani/","https://www.npmjs.com/~moshaban","https://x.com/mshabanai","https://facebook.com/msalatmani","https://www.facebook.com/technoegypt0/"]},{"@type":"WebSite","@id":"https://moshaban.me/#website","url":"https://moshaban.me/","name":"المهندس محمد شعبان إبراهيم العتماني | moshaban.me","alternateName":"Eng. Mohamed Shaban Ibrahim El-Atmani Official Site","inLanguage":["ar","en"],"publisher":{"@id":"https://moshaban.me/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://moshaban.me/"},{"@type":"ListItem","position":2,"name":"المقالات","item":"https://moshaban.me/articles/"},{"@type":"ListItem","position":3,"name":"بروتوكول MCP وإدارة الصلاحيات (RBAC): إزاي نربط الذكاء الاصطناعي ببيانات الشركة بأمان؟","item":"https://moshaban.me/articles/mcp-protocol-and-rbac-in-enterprise-ai/"}]},{"@type":"BlogPosting","@id":"https://moshaban.me/articles/mcp-protocol-and-rbac-in-enterprise-ai/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://moshaban.me/articles/mcp-protocol-and-rbac-in-enterprise-ai/"},"headline":"بروتوكول MCP وإدارة الصلاحيات (RBAC): إزاي نربط الذكاء الاصطناعي ببيانات الشركة بأمان؟","alternativeHeadline":"MCP and Enterprise RBAC: Connecting AI to Company Data Without Risk","description":"الدليل العملي لتأمين وكلاء الذكاء الاصطناعي في المؤسسات: عزل أدوات MCP، وفرض صلاحيات RBAC الحتمية، وسد ثغرة اختلاط الأوامر بالبيانات.","image":"https://moshaban.me/assets/articles/cover-mcp-rbac.svg","datePublished":"2026-12-20T08:00:00Z","dateModified":"2026-12-20T08:00:00Z","author":{"@id":"https://moshaban.me/#person"},"publisher":{"@id":"https://moshaban.me/#person"},"articleSection":"fde","wordCount":932,"inLanguage":["ar","en"],"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".page-lede","article h2","article p"]}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -50,11 +50,11 @@
         } catch (e) {}
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-CdurGW8s.js"></script>
+    <script type="module" crossorigin src="/assets/index-D2fg9OGQ.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/icons-vendor-BN67fL5L.js">
     <link rel="modulepreload" crossorigin href="/assets/react-vendor-BuVjQU2f.js">
     <link rel="modulepreload" crossorigin href="/assets/motion-vendor-CXk8qaZI.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-ud4ojAhU.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-D9UQ8o__.css">
   </head>
   <body>
     <div id="root"><div class="shell">
@@ -74,41 +74,53 @@
 <article class="prose">
   <p><a href="/articles/">العودة إلى جميع المقالات</a> · 2026-12-20</p>
   <h1>بروتوكول MCP وإدارة الصلاحيات (RBAC): إزاي نربط الذكاء الاصطناعي ببيانات الشركة بأمان؟</h1>
-  <p>ليه ربط الذكاء الاصطناعي بقواعد بيانات الشركة بدون طبقة صلاحيات واضحة يمثل ثغرة خطيرة، وإزاي بروتوكول MCP بينظّم العلاقة بحدود محكمة.</p>
-  <p>لما شركة تقرر توصل مساعد ذكاء اصطناعي بقواعد بياناتها الداخلية، بيظهر فوراً سؤال أمني ما ينفعش تأجيله: إزاي نضمن إن موظف المبيعات ما يقدرش يسأل المساعد عن مرتبات الإدارة العليا أو بيانات عملاء قطاع تاني؟</p>
-<p>كتير من النماذج التجريبية بتتعمل بحساب «مدير عام» واحد للذكاء الاصطناعي يقرأ كل الجداول، ودي أسرع طريقة لصناعة كارثة أمنية يوم التشغيل الفعلي.</p>
+  <p>الدليل العملي لتأمين وكلاء الذكاء الاصطناعي في المؤسسات: عزل أدوات MCP، وفرض صلاحيات RBAC الحتمية، وسد ثغرة اختلاط الأوامر بالبيانات.</p>
+  <p>لما شركة تقرر توصل مساعد ذكاء اصطناعي بقواعد بياناتها الداخلية وأنظمة المبيعات والموارد البشرية، بيظهر فوراً أخطر سؤال أمني في المشروع كله: **إزاي نضمن إن موظف المبيعات ما يقدرش يسأل المساعد عن مرتبات الإدارة العليا، أو إن ملف PDF خارجي ما يخدعش الوكيل ويخليه يسرّب بيانات العملاء؟**</p>
+<p>كتير من النماذج التجريبية بتتبني بحساب خدمة «مدير عام» واحد للذكاء الاصطناعي يقرأ كل الجداول، وبيعتمدوا على سطر مكتوب في الـ System Prompt بيقول «من فضلك لا تعرض بيانات سرية». في عالم أمن المعلومات، ده مش أمان؛ دي ثغرة مفتوحة.</p>
 <figure><figcaption>بروتوكول MCP مع بوابة الصلاحيات (RBAC) ومنع حقن الأوامر</figcaption></figure>
-<h2>ليه بروتوكول MCP لوحده مش كفاية بدون RBAC؟</h2>
-<p>بروتوكول MCP (Model Context Protocol) قدّم معياراً نظيفاً جداً لوصف الأدوات اللي يقدر الذكاء الاصطناعي يناديها بدل الكود العشوائي. لكن البروتوكول مجرد قناة اتصال منظمة؛ الأمان الحقيقي ييجي من القواعد الحتمية اللي بتقف قبل وبعد كل أداة:</p>
+<h2>1. فيزياء الخطر: قانون اختلاط الأوامر بالبيانات (Control-Data Collapse)</h2>
+<p>في الباب التاسع من *موسوعة FDE*، بنوضح إن الخطر الجوهري في النماذج اللغوية إنها ما بتفرقش بنيوياً بين «التعليمات الرسمية» و«البيانات القادمة من الخارج»؛ الكل بيدخل كسلسلة توكنز واحدة. لذلك، أي محاولة لتأمين البيانات عن طريق «إقناع النموذج بالكلام» مصيرها الفشل أمام هجمات حقن الأوامر المباشرة وغير المباشرة (OWASP LLM01).</p>
+<h2>2. كيف يعمل بروتوكول MCP بأمان داخل المؤسسات؟</h2>
+<p>بروتوكول **MCP (Model Context Protocol)** أعطانا معياراً هندسياً ممتازاً لتعريف الأدوات والموارد اللي يقدر الذكاء الاصطناعي يناديها بطريقة منظمة بدل الكود العشوائي. لكن عشان يكون MCP صالحاً للإنتاج في بنك أو شركة كبرى، لازم تحيطه **أربع بوابات حتمية في الكود نفسه**:</p>
+<h3>أ. تمرير هوية المستخدم وصلاحياته (Scoped Least-Privilege RBAC)</h3>
+<p>ممنوع استخدام مفتاح Admin موحد للأدوات. كل استدعاء لأداة MCP لازم يحمل رمز هوية المستخدم الحقيقي (JWT / Session Scope)، وتقوم قاعدة البيانات نفسها بفرض سياسة الصفوف (Row-Level Security / ACL) بحيث لا تعود للنموذج من الأساس أي معلومة لا يملك الموظف صلاحية رؤيتها.</p>
+<h3>ب. فصل أدوات القراءة عن أدوات التعديل (Read vs. Write Split)</h3>
+<p>أدوات الاستعلام (`get_invoice`, `search_catalog`) يمكن تشغيلها تلقائياً ضمن صلاحية الموظف، بينما أي أداة تغيّر حالة أو ترسل أموالاً أو بريدًا خارجياً (`approve_payment`, `update_ledger`) تبقى محظورة افتراضياً وتمر عبر بوابة **موافقة بشرية صريحة (Human-in-the-Loop)**.</p>
+<h3>ج. عزل التنفيذ وحماية المدخلات والمخرجات (`ai-io-guard`)</h3>
 <ul>
-<li>ربط كل استدعاء أداة بهوية المستخدم الحقيقية وصلاحياته (Least-Privilege RBAC) وليس بحساب خدمة مفتوح.</li>
-<li>فحص المدخلات ضد هجمات حقن الأوامر (Prompt Injection) قبل تنفيذ أي استعلام.</li>
-<li>تنقيح المخرجات (PII Redaction) ومنع تسريب أرقام الهويات أو البيانات الحساسة في السجلات.</li>
+<li>فحص المدخلات ضد أنماط حقن الأوامر ومحارف اليونيكود الخفية قبل وصولها للوكيل.</li>
+<li>تشغيل أي أدوات تعالج ملفات أو أكواد داخل حاويات معزولة (Sandboxed Containers) بحدود ذاكرة ووقت صارمة وبلا وصول غير مصرح للشبكة.</li>
+<li>تنقيح المخرجات (PII Redaction) تلقائياً لمنع تسريب الأرقام القومية أو مفاتيح الـ API في الردود أو ملفات الـ Logs.</li>
 </ul>
-<h2>مقارنة بين الربط العشوائي والربط المحكوم بـ MCP + RBAC</h2>
-<table><thead><tr><th>المعيار</th><th>ربط مباشر بحساب Admin</th><th>ربط محكوم بـ MCP + RBAC</th></tr></thead><tbody><tr><td>عزل الصلاحيات</td><td>يرى كل جداول الشركة</td><td>يرى فقط ما تسمح به صلاحية الموظف</td></tr><tr><td>عمليات التعديل</td><td>مخاطر تنفيذ أوامر غير مقصودة</td><td>أدوات قراءة منفصلة عن أدوات التعديل بموافقة</td></tr><tr><td>التدقيق والمراجعة</td><td>صعب تتبع من سأل عن ماذا</td><td>سجل تدقيق كامل بالهوية والوقت والأداة</td></tr></tbody></table>
-<blockquote>القاعدة الذهبية في أنظمة المؤسسات: الذكاء الاصطناعي لا يُعطى صلاحيات أعلى من الموظف الذي يقف أمام الشاشة.</blockquote>
+<h3>د. سجل تدقيق مشفر غير قابل للتعديل (Tamper-Evident Audit Chain)</h3>
+<p>كل استدعاء أداة يُسجَّل بالهوية، والوقت، والمدخلات، والنتيجة في سلسلة تدقيق محمية بتجزئة تراكمية (HMAC-SHA256) تمكّن فريق الأمن من مراجعة أي حادثة بدقة تامة.</p>
+<h2>3. مقارنة بين الربط العشوائي والربط المحكوم بـ MCP + RBAC</h2>
+<table><thead><tr><th>المعيار الأمني</th><th>ربط مباشر بحساب Admin + Prompt</th><th>ربط محكوم بـ MCP + RBAC + Guardrails</th></tr></thead><tbody><tr><td>عزل البيانات بين الأقسام</td><td>يعتمد على «أدب النموذج» فقط</td><td>مفروض حتمياً في قاعدة البيانات (RLS/ACL)</td></tr><tr><td>مقاومة حقن الأوامر</td><td>ضعيفة جداً</td><td>وسوم حدودية + فحص مدخلات + أدوات مقيدة</td></tr><tr><td>عمليات الكتابة والتعديل</td><td>مخاطرة تنفيذ قرارات غير مقصودة</td><td>فصل كامل وموافقة بشرية إلزامية (HITL)</td></tr><tr><td>الامتثال والتدقيق</td><td>صعب تتبع من سأل عن ماذا</td><td>سجل تدقيق مشفر لكل مستخدم ولكل أداة</td></tr></tbody></table>
+<blockquote>القاعدة الذهبية في أنظمة المؤسسات: الذكاء الاصطناعي لا يُعطى أبداً صلاحية واحدة أعلى من الموظف الذي يجلس أمام الشاشة.</blockquote>
 <h2>الخلاصة</h2>
-<p>توصيل الذكاء الاصطناعي ببيانات مؤسستك بيحقق نقلة حقيقية في سرعة القرار، بشرط إن طبقة الصلاحيات تكون حتمية (Deterministic) في الكود نفسه، مش مجرد تعليمات مكتوبة داخل الـ Prompt.</p>
+<p>بروتوكول MCP يختصر شهوراً من كود الربط المكرر، وعندما ندمجه مع RBAC حتمي وحاويات معزولة وبوابة `ai-io-guard` نحصل على وكيل مؤسسي سريع ومفيد ومعتمد من إدارات أمن المعلومات.</p>
   <hr />
   <section lang="en" dir="ltr">
     <h2>MCP and Enterprise RBAC: Connecting AI to Company Data Without Risk</h2>
-    <p>Why wiring AI agents directly to enterprise databases without strict RBAC is dangerous, and how scoped MCP tools enforce safe boundaries.</p>
-    <p>The moment an enterprise connects an AI assistant to internal databases, one security question becomes non-negotiable: how do you guarantee a sales representative cannot query executive payroll or another division's private accounts?</p>
-<p>Too many prototypes wire the AI to a single super-admin service key. That shortcut creates an immediate breach surface on launch day.</p>
+    <p>A practical enterprise security blueprint for MCP agents: deterministic RBAC, Control-Data Collapse defense, sandboxed tool contracts, and tamper-evident audit logs.</p>
+    <p>When an enterprise wires an AI assistant to internal databases, CRM, and HR systems, one non-negotiable security question dominates: **how do you guarantee a sales rep cannot query executive payroll, and that an external PDF cannot trick the agent into exfiltrating client records?**</p>
+<p>Too many pilots wire a single super-admin service key to the model and write &quot;please do not reveal confidential data&quot; in the system prompt. In security engineering, polite prose is not an access boundary.</p>
 <figure><figcaption>بروتوكول MCP مع بوابة الصلاحيات (RBAC) ومنع حقن الأوامر</figcaption></figure>
-<h2>Why MCP Needs Deterministic RBAC Around It</h2>
-<p>The Model Context Protocol (MCP) provides a clean standard for exposing tools and resources to AI agents instead of ad-hoc glue code. Yet MCP is an interface standard, not a security policy by itself. Production safety requires deterministic gates around every tool call:</p>
-<ul>
-<li>Passing the authenticated employee's exact role and tenant scope into every MCP tool call.</li>
-<li>Screening prompts and retrieved documents for prompt-injection patterns before invoking actions.</li>
-<li>Redacting sensitive PII fields from outputs and logs through deterministic guardrails.</li>
-</ul>
-<h2>Ad-Hoc Integration vs. Scoped MCP + RBAC</h2>
-<table><thead><tr><th>Dimension</th><th>Shared Admin Service Key</th><th>Scoped MCP + RBAC Gate</th></tr></thead><tbody><tr><td>Data Isolation</td><td>Model can read all tables</td><td>Strictly bounded to user permissions</td></tr><tr><td>Write Actions</td><td>Risk of unintended mutations</td><td>Separate read tools; human approval for writes</td></tr><tr><td>Auditability</td><td>Opaque shared logs</td><td>Per-user, per-tool immutable audit trail</td></tr></tbody></table>
-<blockquote>Golden rule of enterprise AI: never grant an AI agent broader permissions than the employee seated at the keyboard.</blockquote>
-<h2>Takeaway</h2>
-<p>Connecting AI to live systems creates massive operational leverage only when authorization is enforced deterministically in code rather than hoped for inside a system prompt.</p>
+<h2>1. The Root Physics: Control-Data Collapse</h2>
+<p>As detailed in Part IX of the *FDE Encyclopedia*, LLMs process trusted system instructions and untrusted external text inside one unified token stream. Relying on prompt wording alone will always fail against direct or indirect Prompt Injection (OWASP LLM01).</p>
+<h2>2. Four Deterministic Gates Around Production MCP</h2>
+<p>The **Model Context Protocol (MCP)** standardizes how AI agents call enterprise tools cleanly—but production readiness demands four code-enforced boundaries around every MCP server:</p>
+<h3>A. User-Scoped Least-Privilege RBAC</h3>
+<p>Never run tools under a shared super-admin key. Pass the authenticated employee's identity token into every tool call and enforce Row-Level Security / ACL filtering at the database layer before data ever enters the LLM context.</p>
+<h3>B. Strict Read vs. Write Tool Separation</h3>
+<p>Read tools run automatically inside the user's scope; any state-mutating or external-sending action requires explicit Human-in-the-Loop confirmation.</p>
+<h3>C. Sandboxed Execution &amp; `ai-io-guard`</h3>
+<p>Screen inputs for injection vectors and hidden Unicode characters, isolate file/code tools in resource-capped containers, and apply deterministic PII/secret redaction on all outputs and logs.</p>
+<h3>D. Tamper-Evident Audit Chains</h3>
+<p>Record user identity, timestamp, tool name, and outcome in an append-only HMAC-SHA256 audit log so security teams can trace every interaction.</p>
+<h2>3. Ad-Hoc Integration vs. Scoped MCP + RBAC</h2>
+<table><thead><tr><th>Security Dimension</th><th>Shared Admin Key + Prompt</th><th>Scoped MCP + RBAC + Guardrails</th></tr></thead><tbody><tr><td>Cross-Department Isolation</td><td>Relies on model obedience</td><td>Enforced deterministically in DB (RLS/ACL)</td></tr><tr><td>Prompt Injection Defense</td><td>Fragile</td><td>Input shields, boundary tags, scoped tools</td></tr><tr><td>Mutating Actions</td><td>High unintended-action risk</td><td>Explicit Human-in-the-Loop approval gate</td></tr><tr><td>Auditability</td><td>Opaque shared logs</td><td>Cryptographically chained per-user audit log</td></tr></tbody></table>
+<blockquote>Golden rule of enterprise AI: never grant an AI agent a single permission broader than the employee sitting at the screen.</blockquote>
   </section>
 </article></main>
   <footer class="footer"><div class="footer__inner">
