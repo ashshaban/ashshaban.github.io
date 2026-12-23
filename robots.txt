@@ -1,26 +1,5 @@
 User-agent: *
 Allow: /
 
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-Sitemap: https://moshaban.me/sitemap.xml
-# AI & LLM discovery index: https://moshaban.me/llms.txt
+# Site permanently moved to https://msalatmani.com/
+Sitemap: https://msalatmani.com/sitemap.xml
